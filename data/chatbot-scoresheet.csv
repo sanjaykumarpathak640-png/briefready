@@ -1,0 +1,3 @@
+case_id,tool,brief_line,is_in_request(yes/no),notes
+ps-example,ChatGPT,,,
+ps-example,BriefReady,,,

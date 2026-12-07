@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf8f4;
+  --ink: #17192b;
+  --muted: #5d6178;
+  --line: #e6e3dc;
+  --indigo: #2b2f8f;
+  --spark: #f5a524;
+  --ok: #12764a;
+  --ok-bg: #def3e8;
+  --warn: #935400;
+  --warn-bg: #fff0d4;
+  --miss: #b42318;
+  --miss-bg: #fde6e4;
+  --scope: #5b3cc4;
+  --scope-bg: #ebe5ff;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-indigo: var(--indigo);
+  --color-spark: var(--spark);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-miss: var(--miss);
+  --color-miss-bg: var(--miss-bg);
+  --color-scope: var(--scope);
+  --color-scope-bg: var(--scope-bg);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Display", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  background: var(--indigo);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  box-shadow: 0 6px 16px -8px rgba(43, 47, 143, 0.7);
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:disabled {
+    opacity: 0.45;
+    transform: none;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s;
+  &:hover {
+    border-color: color-mix(in srgb, var(--indigo) 40%, transparent);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+@media print {
+  body { background: white; }
+}

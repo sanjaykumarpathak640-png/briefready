@@ -1,0 +1,161 @@
+# BriefReady · *No quote, no claim.*
+
+Paste a vague client request (English, Hindi or Hinglish) and get an **honest draft brief**:
+what the client actually said (**Confirmed**), what is vague (**Unclear**), what was never decided (**Missing**),
+a brief and checklist built **only from confirmed details**, and prioritised questions you can copy to WhatsApp or email.
+When the client replies, the brief updates, and anything extra they ask for is flagged as **New scope**.
+
+> Round 2 build for the *BriefReady – Project Brief Review* problem statement.
+
+---
+
+## Try it in 30 seconds
+
+1. Open the live link.
+2. Click **🧁 Bakery website** (or Gym app / Wedding reel). No typing needed.
+3. Hover or click any highlight in the original message to see the item and its verified quote.
+4. Open **Brief & checklist**. Everything not stated by the client says *To be confirmed*.
+5. Open **Client questions**, switch **English / Hinglish**, then **Copy for WhatsApp**.
+6. Open **Client reply** → **Use sample client reply** → **Update brief from reply**. Watch the readiness score rise and the Scope Guard flag new work.
+
+## What is built (Round 1 plan → Round 2 status)
+
+| Planned in Round 1 | Status |
+|---|---|
+| Paste one request, original text shown beside the review | ✅ |
+| Extract deliverables, features, constraints, dates, budget, responsibilities | ✅ rule engine (+ optional AI) |
+| Confirmed / Unclear / Missing with quotes | ✅ |
+| **① Quote-Lock** – quotes verified in code, failed AI suggestions downgraded | ✅ |
+| **② Desi Vague-Radar** – English + Hinglish vague words | ✅ |
+| Editable brief + checklist, *To be confirmed* for open fields | ✅ |
+| Prioritised, copy-ready client questions (English / Hinglish) | ✅ |
+| Brief Readiness Score | ✅ |
+| **③ Client Reply Loop + Scope Guard** with before/after changes | ✅ |
+| Instant demo samples | ✅ |
+| Developer API `POST /api/review` | ✅ (planned for Round 3, done early) |
+| Invention Test benchmark | ✅ script + first dataset; real requests to be added |
+| Accessibility pass | 🟡 text + icon labels, keyboard focus, aria labels; full audit in Round 3 |
+
+## Architecture
+
+```
+Browser (Next.js client)
+  │  paste request
+  ▼
+Rule engine (src/lib/extract.ts) ── runs instantly in the browser, no network
+  • deliverables & purpose • features (ambiguous ones → Unclear) • dates, ₹ amounts, counts
+  • who-provides-what (client / builder) • Desi Vague-Radar lexicon (src/lib/lexicon.ts)
+  ▼
+Quote-Lock (src/lib/quoteLock.ts) ── every quote must be found in the text (exact or ≥85% fuzzy)
+  ▼
+Composer (src/lib/analyze.ts) ── code, not AI, builds: Missing items per project type,
+  brief (Confirmed only), checklist, prioritised questions, readiness score
+  ▼
+UI: highlights · Review · Brief & checklist · Client questions · Client reply
+
+In parallel: POST /api/review (server)
+  • masks phones/emails (same length, so offsets stay valid)
+  • asks the AI (Gemini, Groq fallback) for EXTRA items as strict JSON (Zod-validated, 9 s timeout, 1 retry)
+  • each AI item → Quote-Lock → added if verified, otherwise downgraded and kept out of the brief
+```
+
+### Main technical decisions
+
+- **AI can only suggest; code decides.** The brief is assembled by our composer from verified items, so the AI cannot overwrite *To be confirmed*.
+- **Rule engine first.** Results appear instantly and the whole workflow works even with no AI key or when the AI is slow/down. This is what judges see first.
+- **Same-length PII masking.** Phone numbers and emails are replaced with `•`/`x` of equal length before any AI call, so Quote-Lock spans still map to the original text.
+- **Request treated as data.** The request is wrapped in `<client_request>` tags and the prompt tells the model to ignore instructions inside it; a prompt-injection case is in the test set.
+- **No database.** Reviews stay in the user's browser (localStorage, “Resume last review”). Nothing is stored on our server.
+- **Project-type checklists** (website, app, design, video, general) define which decisions are *Missing* and drive the score.
+
+## Invention Test (reliability)
+
+```bash
+npm run invention-test
+```
+
+Measures, on `data/invention-test.json`:
+
+| Metric | Current result |
+|---|---|
+| Invented facts (Confirmed items whose quote is not in the request) | **0** |
+| Quote accuracy | **100%** |
+| Vague-term recall | 100% |
+| Missing-decision recall | 100% |
+| Confirmed-field recall | 96–100% |
+
+**Honest note:** the current 12 cases were written by our team while building the engine, so recall numbers are optimistic.
+The next step is to add 30+ real, anonymised client requests from user research, label them blind, and re-run.
+To compare with a general chatbot, paste the same requests into the chatbot with “Make a project brief from this request”,
+then mark each brief line in `data/chatbot-scoresheet.csv` as found / not found in the request.
+
+## User testing
+
+See `docs/user-testing.md` (tasks, Google Form questions) and record real results in `docs/user-testing-results.csv`.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # optional: add GEMINI_API_KEY (Google AI Studio) and/or GROQ_API_KEY
+npm run dev                  # http://localhost:3000
+npm test                     # 37 unit tests (Quote-Lock, no-invention, Vague-Radar, Reply Loop, safety)
+```
+
+Without any key the app runs in **Rule engine mode** and every feature still works.
+
+## Deploy
+
+**GitHub Pages (automatic):** every push to `main` runs `.github/workflows/pages.yml`, which tests, builds a static
+version and publishes it. The static site runs the full rule-engine workflow in the browser (no AI key needed).
+Requires the repo to be public and *Settings → Pages → Source: GitHub Actions*.
+
+**Vercel or Netlify (with the optional AI check):**
+
+1. Push this folder to a **public GitHub repo**.
+2. vercel.com → **Add New → Project** → import the repo (framework: Next.js, defaults are fine).
+3. *Optional:* Settings → Environment Variables → `GEMINI_API_KEY` (and `GROQ_API_KEY` as fallback) → Redeploy.
+4. Open the link in an **incognito window** to check first load.
+
+## API
+
+```bash
+curl -X POST https://<your-app>.vercel.app/api/review \
+  -H "content-type: application/json" \
+  -d '{"request":"Need a modern website ASAP, budget 20k","reply":"Launch on 20 Dec. Add a blog too."}'
+```
+
+Body: `request` (required, ≤5000 chars), `projectType` (`auto|website|app|design|video|general`), `reply` (optional), `ai` (default `true`).
+Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span` and `verified`.
+
+## Privacy, security, oversight
+
+- No sign-up, no server storage. Reviews are kept only in the user's own browser.
+- Only the optional AI check sends text to the AI provider, with phone numbers and emails masked.
+- API keys stay server-side. Input is capped at 5000 characters; basic per-IP rate limit; Zod validation on input and AI output.
+- Everything is editable: relabel or remove items, edit brief fields and questions, accept or decline new scope. Nothing is sent to the client automatically.
+
+## Known limitations
+
+- The rule engine covers common phrasing; unusual wording may be missed (the optional AI layer and user relabelling cover this).
+- Hindi in Devanagari script is not yet supported (Roman-script Hinglish is).
+- Rate limiting is per server instance (best effort).
+
+## Disclosures
+
+- **Template:** project scaffolded with `create-next-app` (Next.js default starter); all app code was written during the build window.
+- **Libraries:** Next.js, React, Tailwind CSS, Zod, `server-only`; dev: TypeScript, ESLint, Vitest, tsx. All open source.
+- **External services:** Google Gemini API (optional), Groq API (optional fallback), Vercel hosting.
+- **AI assistance:** parts of the code and documentation were drafted with an AI coding assistant (Claude by Anthropic) and reviewed, tested and edited by the team.
+- **Data:** sample requests and the test set were written by the team; they are not real client messages.
+
+## Team & contributions
+
+Team **Syntax Squad**. Each member's contribution is visible in the commit history.
+
+| Member | Role | Contribution |
+|---|---|---|
+| Ayush Kumar (Team Leader) | | |
+| | | |
+| | | |
+| | | |
