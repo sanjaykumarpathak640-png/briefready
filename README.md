@@ -7,6 +7,8 @@ When the client replies, the brief updates, and anything extra they ask for is f
 
 > Round 2 build for the *BriefReady – Project Brief Review* problem statement.
 
+**🔗 Live demo:** https://sanjaykumarpathak640-png.github.io/briefready/ (rule-engine mode, no sign-up)
+
 ---
 
 ## Try it in 30 seconds
