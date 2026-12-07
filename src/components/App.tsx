@@ -546,7 +546,7 @@ function Footer() {
     <footer className="border-t border-line bg-white print:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-muted sm:px-6">
         <span>
-          <b className="text-ink">BriefReady</b> by Team Syntax Squad · A draft for you to check, not a contract. Requests stay in your browser; only the AI check sends the
+          <b className="text-ink">BriefReady</b> by Team Neural Sparks · A draft for you to check, not a contract. Requests stay in your browser; only the AI check sends the
           text (phone numbers and emails masked).
         </span>
         <span>Built with Next.js · AI: Gemini (optional) · AI coding assistance disclosed in README</span>

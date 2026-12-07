@@ -153,11 +153,11 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 
 ## Team & contributions
 
-Team **Syntax Squad**. Each member's contribution is visible in the commit history.
+Team **Neural Sparks**. Responsibilities follow our Round 1 plan; each member's work is visible in the commit history.
 
-| Member | Role | Contribution |
+| Member | Role | Responsibility |
 |---|---|---|
-| Ayush Kumar (Team Leader) | | |
-| | | |
-| | | |
-| | | |
+| Ayush Kumar (Team Leader) | Product lead, frontend & deployment | Architecture, Next.js app, review & brief UI, GitHub Pages deploy, integration, demo |
+| Aarti Jha | AI & Quote-Lock | AI extraction pipeline, Quote-Lock verifier, Reply Loop matching and Scope Guard |
+| Sejal Srivastava | UX/UI & user research | Interviews and user testing, UI design, question wording, accessibility |
+| Rishu Kumar | Rule engine & QA | Vague-term lexicon (incl. Hinglish), project-type checklists, Invention Test dataset, tests, documentation |
