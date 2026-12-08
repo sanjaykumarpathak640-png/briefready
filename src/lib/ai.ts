@@ -1,4 +1,5 @@
 import "server-only";
+import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { compose } from "./analyze";
 import { FIELDS } from "./catalog";
@@ -34,22 +35,20 @@ async function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
 }
 
+/**
+ * Gemini via the official SDK. On Netlify, AI Gateway injects GEMINI_API_KEY and
+ * GOOGLE_GEMINI_BASE_URL automatically, so no key has to be created or stored.
+ * Elsewhere, set GEMINI_API_KEY yourself.
+ */
 async function callGemini(text: string): Promise<unknown> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("no-key");
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: `<client_request>\n${text}\n</client_request>` }] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.1 },
-    }),
+  if (!process.env.GEMINI_API_KEY) throw new Error("no-key");
+  const ai = new GoogleGenAI({});
+  const res = await ai.models.generateContent({
+    model: process.env.GEMINI_MODEL || "gemini-flash-latest",
+    contents: `<client_request>\n${text}\n</client_request>`,
+    config: { systemInstruction: SYSTEM, responseMimeType: "application/json", temperature: 0.1 },
   });
-  if (!res.ok) throw new Error(`gemini ${res.status}`);
-  const j = await res.json();
-  return JSON.parse(j?.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}");
+  return JSON.parse(res.text ?? "{}");
 }
 
 async function callGroq(text: string): Promise<unknown> {

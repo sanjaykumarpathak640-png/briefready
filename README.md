@@ -114,7 +114,9 @@ Without any key the app runs in **Rule engine mode** and every feature still wor
 version and publishes it. The static site runs the full rule-engine workflow in the browser (no AI key needed).
 Requires the repo to be public and *Settings → Pages → Source: GitHub Actions*.
 
-**Vercel or Netlify (with the optional AI check):**
+**Netlify (with the AI check, no API key needed):** connect the repo to a Netlify project. Netlify AI Gateway injects Gemini credentials at runtime, so the `/api/review` AI check works without creating or storing a key.
+
+**Vercel (with your own key):**
 
 1. Push this folder to a **public GitHub repo**.
 2. vercel.com → **Add New → Project** → import the repo (framework: Next.js, defaults are fine).
@@ -148,8 +150,8 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 ## Disclosures
 
 - **Template:** project scaffolded with `create-next-app` (Next.js default starter); all app code was written during the build window.
-- **Libraries:** Next.js, React, Tailwind CSS, Zod, `server-only`; dev: TypeScript, ESLint, Vitest, tsx. All open source.
-- **External services:** Google Gemini API (optional), Groq API (optional fallback), Vercel hosting.
+- **Libraries:** Next.js, React, Tailwind CSS, Zod, `@google/genai`, `server-only`; dev: TypeScript, ESLint, Vitest, tsx. All open source.
+- **External services:** Google Gemini via Netlify AI Gateway (optional), Groq API (optional fallback), GitHub Pages and Netlify hosting.
 - **AI assistance:** parts of the code and documentation were drafted with an AI coding assistant (Claude by Anthropic) and reviewed, tested and edited by the team.
 - **Data:** sample requests and the test set were written by the team; they are not real client messages.
 
