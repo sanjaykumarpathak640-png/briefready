@@ -9,6 +9,8 @@ When the client replies, the brief updates, and anything extra they ask for is f
 
 **🔗 Live demo:** https://sanjaykumarpathak640-png.github.io/briefready/ (rule-engine mode, no sign-up)
 
+**🎬 80-second walkthrough:** [docs/briefready-demo.mp4](docs/briefready-demo.mp4)
+
 ---
 
 ## Try it in 30 seconds
