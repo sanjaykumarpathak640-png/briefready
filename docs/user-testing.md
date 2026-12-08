@@ -24,7 +24,11 @@ and collect honest feedback. Record real results only.
 | T5 | (Bakery sample) “The client replied. Update the brief with the reply.” | Uses sample reply, sees score change and New scope |
 | T6 | “Would you accept or decline the extra work the client asked for? Do it.” | Clicks Accept or Decline |
 
-## Google Form questions (copy into forms.google.com)
+## Google Form
+
+Live form: https://docs.google.com/forms/d/e/1FAIpQLSdrfT3n7u88A7PYhE0QuRpmzyUdYGz1Tn10RP8lkzH9-EXknA/viewform
+
+Questions in the form:
 1. Your name (optional) – short answer
 2. What do you do? – Freelancer / Student builder / Agency or studio / Client / Other
 3. How often do you get unclear project requests? – Never / Sometimes / Often / Almost always
