@@ -39,4 +39,13 @@ export const SAMPLES: Sample[] = [
     reply:
       "Reel 60 seconds ka chahiye, 15 Jan tak. 2 rounds of changes chalenge. Aur ek photo slideshow bhi bana dena.",
   },
+  {
+    id: "hindi",
+    emoji: "🪔",
+    title: "Sweet shop website",
+    lang: "हिंदी",
+    request:
+      "नमस्ते, मेरी मिठाई की दुकान के लिए एक सुंदर वेबसाइट जल्दी चाहिए। ऑनलाइन ऑर्डर भी लेना है और मेनू दिखाना है। बजट लगभग 20 हज़ार है। लोगो हमारे पास है।",
+    reply: "दिवाली से पहले चाहिए। फोटो मैं भेज दूंगा। और एक ब्लॉग भी जोड़ देना।",
+  },
 ];

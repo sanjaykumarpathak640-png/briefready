@@ -13,6 +13,10 @@ export interface VagueRule {
  * Desi Vague-Radar: words that sound clear but settle nothing.
  * English, Hindi and Hinglish (Roman script), with common spelling variants.
  */
+const HB = "(?<![\\p{L}\\p{M}])";
+const HE = "(?![\\p{L}\\p{M}])";
+const hi = (words: string) => new RegExp(`${HB}(?:${words})${HE}`, "gu");
+
 export const VAGUE: VagueRule[] = [
   {
     kind: "quality",
@@ -62,10 +66,16 @@ export const VAGUE: VagueRule[] = [
     re: /\b(?:cheap|cheaper|cheapest|sasta|sasti|saste|low budget|kam budget|kam paise|affordable|reasonable|budget[- ]friendly|flexible budget|budget (?:is |hai )?(?:flexible|negotiable|open)|negotiable|jo bhi ho|jitna kam ho|best price|minimum price)\b/gi,
     reason: (t) => `"${t}" does not give an amount.`,
   },
+  // Hindi (Devanagari script)
+  { kind: "time", field: "deadline", re: hi("जल्द से जल्द|जल्दी|जल्द|तुरंत|फटाफट|कुछ दिनों में"), reason: (t) => `"${t}" does not give a date.` },
+  { kind: "style", field: "style", re: hi("मॉडर्न|आधुनिक|सुंदर|आकर्षक|प्रीमियम|सिंपल|बढ़िया दिखने वाली|अच्छी दिखने वाली|शानदार"), reason: (t) => `"${t}" means different things to different people.` },
+  { kind: "reference", field: "style", re: hi("(?:अमेज़न|अमेजन|ज़ोमैटो|जोमैटो|फ्लिपकार्ट|स्विगी|यूट्यूब|पीडब्ल्यू)\\s*(?:जैसा|जैसी|जैसे)"), reason: (t) => `"${t}" names a reference but not which part of it to copy.` },
+  { kind: "budget", field: "budget", re: hi("सस्ता|सस्ती|सस्ते|कम बजट|कम पैसे"), reason: (t) => `"${t}" does not give an amount.` },
+  { kind: "scope", field: "features", re: hi("सब कुछ|वगैरह|आदि"), reason: (t) => `"${t}" does not say which features are included.` },
 ];
 
 /** Words that make a nearby number approximate ("15k ke around", "about 2 weeks"). */
-export const APPROX = /\b(?:around|approx(?:imately|\.)?|roughly|about|lagbhag|ke around|ke aas ?paas|aas ?paas|tak ka|max(?:imum)?|upto|up to|thereabouts|kam se kam|at least|\+|-ish)\b/i;
+export const APPROX = /\b(?:around|approx(?:imately|\.)?|roughly|about|lagbhag|ke around|ke aas ?paas|aas ?paas|tak ka|max(?:imum)?|upto|up to|thereabouts|kam se kam|at least|\+|-ish)\b|लगभग|के आसपास|आसपास|करीब|तकरीबन/i;
 
 export function vagueQuestion(kind: VagueKind, terms: string[]): { en: string; hi: string } {
   const t = terms.map((x) => `"${x}"`).join(" and ");

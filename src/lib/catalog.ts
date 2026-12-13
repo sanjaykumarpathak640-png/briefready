@@ -130,6 +130,10 @@ export const DELIVERABLES: DeliverableRule[] = [
   { type: "app", re: /\b(?:mobile app|android app|ios app|iphone app|web ?app|app|application)\b/gi, label: (m) => (/web/i.test(m) ? "Web app" : /android|ios|iphone|mobile/i.test(m) ? cap(m) : "App") },
   { type: "website", re: /\b(?:e-?commerce (?:site|store|website)|online (?:store|shop)|landing page|portfolio (?:site|website)|web ?site|site|web ?page)\b/gi, label: (m) => (/commerce|store|shop/i.test(m) ? "Online store website" : /landing/i.test(m) ? "Landing page" : "Website") },
   { type: "design", re: /\b(?:logo|branding|brand identity|posters?|banners?|flyers?|brochures?|visiting cards?|business cards?|social media posts?|instagram posts?|thumbnails?|ui design|mockups?|packaging design|menu card design|invitation cards?)\b/gi, label: (m) => cap(m) },
+  { type: "website", re: /(?<![\p{L}\p{M}])(?:वेबसाइट|वेब साइट)(?![\p{L}\p{M}])/gu, label: () => "Website" },
+  { type: "app", re: /(?<![\p{L}\p{M}])(?:मोबाइल ऐप|ऐप|एप)(?![\p{L}\p{M}])/gu, label: () => "App" },
+  { type: "design", re: /(?<![\p{L}\p{M}])(?:लोगो|पोस्टर|बैनर)(?![\p{L}\p{M}])/gu, label: (m) => (m === "लोगो" ? "Logo" : m === "पोस्टर" ? "Poster" : "Banner") },
+  { type: "video", re: /(?<![\p{L}\p{M}])(?:वीडियो|रील)(?![\p{L}\p{M}])/gu, label: (m) => (m === "रील" ? "Reel" : "Video") },
   { type: "video", re: /\b(?:videos?|reels?|short film|promo|ad film|youtube video|animation|video editing|wedding film|vlog)\b/gi, label: (m) => cap(m) },
 ];
 
@@ -140,6 +144,10 @@ export interface FeatureRule {
   /** When set, mentioning this feature still leaves an important choice open. */
   ambiguous?: { reason: string; en: string; hi: string; resolveRe: RegExp; unlessRe?: RegExp };
 }
+
+const HB = "(?<![\\p{L}\\p{M}])";
+const HE = "(?![\\p{L}\\p{M}])";
+const hi = (words: string) => new RegExp(`${HB}(?:${words})${HE}`, "gu");
 
 export const FEATURES: FeatureRule[] = [
   {
@@ -225,18 +233,39 @@ export const FEATURES: FeatureRule[] = [
   { id: "logo_design", label: "Logo", re: /\blogo (?:bhi )?(?:bana|design|create|make)\w*/gi },
 ];
 
+/** Hindi (Devanagari) words for the same features; they reuse the English rule's id and wording. */
+const HI_FEATURES: [string, string][] = [
+  ["online_order", "ऑनलाइन ऑर्डर|ऑर्डर लेना|ऑर्डर ले सके"],
+  ["payment", "पेमेंट|भुगतान|यूपीआई"],
+  ["login", "लॉगिन|लॉग इन|रजिस्ट्रेशन"],
+  ["menu", "मेनू|मेन्यू"],
+  ["booking", "बुकिंग|अपॉइंटमेंट"],
+  ["gallery", "गैलरी"],
+  ["blog", "ब्लॉग"],
+  ["contact", "संपर्क फॉर्म|कॉन्टैक्ट फॉर्म"],
+  ["reviews", "रिव्यू|समीक्षा"],
+  ["instagram", "इंस्टाग्राम फीड|इंस्टाग्राम"],
+  ["notifications", "नोटिफिकेशन|सूचना"],
+  ["attendance", "हाज़िरी|हाजिरी|अटेंडेंस"],
+  ["music", "म्यूज़िक|म्यूजिक|गाना|संगीत"],
+];
+for (const [id, words] of HI_FEATURES) {
+  const base = FEATURES.find((f) => f.id === id)!;
+  FEATURES.push({ ...base, re: hi(words) });
+}
+
 /** Objects whose supplier can be stated (client provides X / builder provides X). */
 export const ASSETS: { re: RegExp; label: string; field: FieldId; core: boolean }[] = [
-  { re: /\blogo\b/i, label: "logo", field: "content", core: false },
-  { re: /\b(?:photos?|images?|pics?|pictures?|footage|clips?|raw videos?)\b/i, label: "photos / footage", field: "content", core: true },
-  { re: /\b(?:content|text|copy|matter|details|information|info)\b/i, label: "text / content", field: "content", core: true },
+  { re: /\blogo\b|लोगो/i, label: "logo", field: "content", core: false },
+  { re: /\b(?:photos?|images?|pics?|pictures?|footage|clips?|raw videos?)\b|फोटो|फ़ोटो|तस्वीरें|तस्वीर/i, label: "photos / footage", field: "content", core: true },
+  { re: /\b(?:content|text|copy|matter|details|information|info)\b|कंटेंट|टेक्स्ट|जानकारी/i, label: "text / content", field: "content", core: true },
   { re: /\b(?:menu|prices?|price list|rate list|product details|products list)\b/i, label: "menu / prices", field: "content", core: true },
   { re: /\bdomain\b/i, label: "domain", field: "hosting", core: true },
   { re: /\b(?:hosting|server)\b/i, label: "hosting", field: "hosting", core: true },
 ];
 
 export const CLIENT_PROVIDES =
-  /\b(?:humare paas|hamare paas|mere paas|apne paas|we (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|i (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|our own|main bhej\w*|hum bhej\w*|bhej (?:denge|dunga|dungi|deta|deti|dete)|de (?:denge|dunga|dungi|deta|deti|dete)|provide kar\w*|share kar\w*|ready hai|available hai|paas hai|(?:provided|supplied) by (?:me|us))\b/i;
+  /\b(?:humare paas|hamare paas|mere paas|apne paas|we (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|i (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|our own|main bhej\w*|hum bhej\w*|bhej (?:denge|dunga|dungi|deta|deti|dete)|de (?:denge|dunga|dungi|deta|deti|dete)|provide kar\w*|share kar\w*|ready hai|available hai|paas hai|(?:provided|supplied) by (?:me|us))\b|हमारे पास|मेरे पास|भेज दूंगा|भेज दूँगा|भेज देंगे|भेज दूंगी|दे दूंगा|दे दूँगा|दे देंगे|हम देंगे|मैं दूंगा/i;
 
 export const BUILDER_PROVIDES =
   /\b(?:you (?:will |should |can |need to |have to )?(?:write|arrange|provide|find|buy|shoot|handle|source)|aap(?:ko)? (?:hi )?(?:likh|arrange|kharid|shoot|dekh)\w*|tum(?:ko|he)? (?:hi )?(?:likh|arrange|kharid|shoot|dekh)\w*|(?:aap|tum) hi (?:karo|karna|dekh lo)|arrange (?:kar dena|karna|kar do)|likh (?:dena|do))\b/i;

@@ -1,7 +1,7 @@
 import type { Span } from "./types";
 
 /** Characters that separate clauses inside a message. */
-const CLAUSE_BREAK = /[.!?](?=\s|$)|[;\n]|,(?!\d{3})|\s(?:and|aur|but|lekin|par|also|plus|then|phir)\s/gi;
+const CLAUSE_BREAK = /[.!?](?=\s|$)|[;\n।]|,(?!\d{3})|\s(?:and|aur|but|lekin|par|also|plus|then|phir|और|लेकिन|पर|फिर)\s/gi;
 
 export interface Clause extends Span {
   text: string;
@@ -59,7 +59,7 @@ export function normalize(src: string): Normalized {
     if (/[‘’`´]/.test(ch)) ch = "'";
     if (/[“”]/.test(ch)) ch = '"';
     if (/[–—]/.test(ch)) ch = "-";
-    if (/[\s"'()[\]{}*_~,.!?;:]/.test(ch)) ch = " ";
+    if (/[\s"'()[\]{}*_~,.!?;:।]/.test(ch)) ch = " ";
     if (ch === " ") {
       if (prevSpace) continue;
       prevSpace = true;

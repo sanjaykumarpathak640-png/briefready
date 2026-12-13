@@ -6,6 +6,7 @@ import type { FieldId, Item, ProjectType, Span, Status } from "./types";
 
 const MONTHS =
   "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+const HI_MONTHS = "जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर";
 const DAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday|somvar|mangalvar|budhvar|guruvar|shukravar|shanivar|ravivar";
 const FESTIVALS = "diwali|deepawali|holi|eid|christmas|new year|navratri|durga puja|chhath|rakhi|raksha bandhan|independence day|republic day|valentine'?s day|dussehra";
 
@@ -21,16 +22,21 @@ const DEADLINE_RES: RegExp[] = [
   new RegExp(`\\b(?:${DAYS}|kal|parso|agle hafte|next week|next month|month end|is mahine|end of month)\\s*(?:tak|se pehle)\\b`, "gi"),
   new RegExp(`\\b(?:${FESTIVALS})\\s*(?:se pehle|tak|before|ke pehle)\\b`, "gi"),
   new RegExp(`\\b(?:before|by|till)\\s+(?:${FESTIVALS})\\b`, "gi"),
+  // Hindi (Devanagari)
+  new RegExp(`\\d{1,2}\\s*(?:${HI_MONTHS})(?![\\p{L}\\p{M}])`, "giu"),
+  /\d+\s*(?:दिन|दिनों|हफ्ते|हफ़्ते|हफ्तों|महीने|महीनों)\s*(?:में|तक|के अंदर)/gu,
+  /(?:दिवाली|होली|ईद|क्रिसमस|नए साल)\s*(?:से पहले|तक)/gu,
 ];
 
 const BUDGET_RES: RegExp[] = [
   /(?:₹|\brs\.?|\binr|\brupees?)\s*\d[\d,]*(?:\.\d+)?\s*(?:k|lakhs?|lacs?|l|thousand|hazaa?r)?\b/gi,
   /\b\d[\d,]*(?:\.\d+)?\s*(?:k|lakhs?|lacs?|thousand|hazaa?r|rupees?|rs)\b/gi,
   /\$\s*\d[\d,]*(?:\.\d+)?\s*k?\b/gi,
+  /\d[\d,]*(?:\.\d+)?\s*(?:हज़ार|हजार|लाख|रुपये|रुपए)(?![\p{L}\p{M}])/giu,
 ];
-const BUDGET_CONTEXT = /₹|\brs\b|\binr\b|rupee|lakh|lac|\bbudget|price|cost|pay|charge|paisa|paise|fees?|rate|kharcha|amount|\$/i;
+const BUDGET_CONTEXT = /₹|\brs\b|\binr\b|rupee|lakh|lac|\bbudget|price|cost|pay|charge|paisa|paise|fees?|rate|kharcha|amount|\$|बजट|पैसे|कीमत|रुपये|रुपए|खर्च/i;
 
-const PAGES_COUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|ek)\s*[- ]?(?:pages?|pager|screens?)\b/gi;
+const PAGES_COUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|ek)\s*[- ]?(?:pages?|pager|screens?)\b|\d+\s*(?:पेज|पन्ने|पेजों)(?![\p{L}\p{M}])/giu;
 const PAGES_SINGLE = /\b(?:single[- ]page|one[- ]pager|landing page)\b/gi;
 const PAGE_NAMES = /\b(?:home|about(?: us)?|services|contact(?: us)?|gallery|pricing|faq|careers|blog|team|products?|shop|menu|login|dashboard|profile|cart|checkout|settings)\b/gi;
 const PLATFORM_RE = /\b(?:android|ios|iphone|both platforms?|cross[- ]platform|play ?store|app ?store)\b/gi;
@@ -45,6 +51,8 @@ const PURPOSE_RES: RegExp[] = [
   /\b(?:meri|mera|mere|hamari|humari|hamara|humara|hamare|humare|apni|apna|apne)\s+([a-z]+(?:\s[a-z]+)?)\s+(?:ke liye|ki|ka|ke)\b/i,
   /\b(?:for|ke liye)\s+(?:my|our|a|an|the)\s+([a-z]+(?:\s[a-z]+)?)\b/i,
   /\b(?:my|our)\s+([a-z]+(?:\s[a-z]+)?)\s+(?:needs|wants|ke liye)\b/i,
+  /(?:मेरी|मेरा|मेरे|हमारी|हमारा|हमारे|अपनी|अपना|अपने)\s+([\p{L}\p{M}]+(?:\s+[\p{L}\p{M}]+){0,2}?)\s+के लिए/u,
+  /(?:मेरी|मेरा|मेरे|हमारी|हमारा|हमारे|अपनी|अपना|अपने)\s+([\p{L}\p{M}]+)\s+(?:की|का|के)(?![\p{L}\p{M}])/u,
 ];
 const PURPOSE_NOUN2 = /^(?:shop|store|centre|center|classes|clinic|institute|business|company|studio|restaurant|cafe|salon|agency|startup|brand|school|academy|hotel|club|gym|parlour|parlor|kitchen|bakery|boutique|wedding|shaadi|event|fest)$/i;
 const PURPOSE_STOP = /^(?:own|new|first|a|an|the|website|app|site|business|kaam|liye)$/i;
@@ -58,7 +66,7 @@ export function detectType(text: string): ProjectType {
   let best: { type: ProjectType; idx: number } | null = null;
   const cls = clauses(text);
   for (const d of DELIVERABLES) {
-    for (const m of text.matchAll(new RegExp(d.re.source, "gi"))) {
+    for (const m of text.matchAll(rx(d.re))) {
       const c = clauseAt(cls, m.index!);
       if (c && CLIENT_PROVIDES.test(c.text)) continue;
       if (!best || m.index! < best.idx) best = { type: d.type, idx: m.index! };
@@ -117,7 +125,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   // 1. Deliverables (what to build) + purpose ("for my bakery")
   const deliverables: { label: string; type: ProjectType; anchor: Span }[] = [];
   for (const d of DELIVERABLES) {
-    for (const m of text.matchAll(new RegExp(d.re.source, "gi"))) {
+    for (const m of text.matchAll(rx(d.re))) {
       const a = { start: m.index!, end: m.index! + m[0].length };
       const c = clauseAt(cls, a.start);
       if (c && (CLIENT_PROVIDES.test(c.text) || BUILDER_PROVIDES.test(c.text) && /logo/i.test(m[0]))) continue;
@@ -131,8 +139,12 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   for (const re of PURPOSE_RES) {
     const m = text.match(re);
     if (m && m[1]) {
+      if (/[\u0900-\u097F]/.test(m[1])) {
+        purpose = m[1].trim();
+        break;
+      }
       const [w1, w2] = m[1].trim().toLowerCase().split(/\s+/);
-      if (PURPOSE_STOP.test(w1) || /^(?:website|app|site)$/.test(w1)) continue;
+      if (PURPOSE_STOP.test(w1) || /^(?:website|app|site|वेबसाइट|ऐप|साइट)$/.test(w1)) continue;
       purpose = w2 && PURPOSE_NOUN2.test(w2) ? `${w1} ${w2}` : w1;
       break;
     }
@@ -155,7 +167,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   const seen = new Set<string>();
   for (const f of FEATURES) {
     if (f.id === "logo_design" && deliverables.some((d) => /logo/i.test(d.label))) continue;
-    for (const m of text.matchAll(new RegExp(f.re.source, "gi"))) {
+    for (const m of text.matchAll(rx(f.re))) {
       if (seen.has(f.id)) break;
       const a = { start: m.index!, end: m.index! + m[0].length };
       if (overlaps(a) && f.id !== "ecommerce") continue;
@@ -215,7 +227,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   const firstOf = (res: RegExp[], filter?: (m: RegExpMatchArray, c?: Clause) => boolean, allowOverlap = false) => {
     let best: RegExpMatchArray | null = null;
     for (const re of res)
-      for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
+      for (const m of text.matchAll(rx(re))) {
         const c = clauseAt(cls, m.index!);
         if (filter && !filter(m, c)) continue;
         if (!allowOverlap && overlaps({ start: m.index!, end: m.index! + m[0].length })) continue;
@@ -312,7 +324,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
 
   // 5. Desi Vague-Radar
   for (const v of VAGUE) {
-    for (const m of text.matchAll(new RegExp(v.re.source, v.re.flags.includes("g") ? v.re.flags : v.re.flags + "g"))) {
+    for (const m of text.matchAll(rx(v.re))) {
       const a = span(m);
       if (overlaps(a)) continue;
       const term = m[0].trim();
@@ -329,6 +341,11 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   }
 
   return items.sort((a, b) => (a.anchor?.start ?? 0) - (b.anchor?.start ?? 0));
+}
+
+/** Global copy of a regex that keeps its other flags (the Unicode flag matters for Hindi). */
+function rx(re: RegExp): RegExp {
+  return new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
 }
 
 function span(m: RegExpMatchArray): Span {
