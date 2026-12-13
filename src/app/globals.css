@@ -7,6 +7,7 @@
   --line: #e6e3dc;
   --indigo: #2b2f8f;
   --spark: #f5a524;
+  --spark-ink: #9a5200;
   --ok: #12764a;
   --ok-bg: #def3e8;
   --warn: #935400;
@@ -24,6 +25,7 @@
   --color-line: var(--line);
   --color-indigo: var(--indigo);
   --color-spark: var(--spark);
+  --color-spark-ink: var(--spark-ink);
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
   --color-warn: var(--warn);

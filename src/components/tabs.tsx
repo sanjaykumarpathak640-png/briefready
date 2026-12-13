@@ -291,7 +291,7 @@ export function QuestionsTab({
       </div>
       <ol className="space-y-2">
         {qs.map((q, idx) => (
-          <li key={q.id} className={`flex gap-3 rounded-xl border bg-white px-3 py-2.5 ${q.include ? "border-line" : "border-dashed border-line opacity-60"}`}>
+          <li key={q.id} className={`flex gap-3 rounded-xl border bg-white px-3 py-2.5 ${q.include ? "border-line" : "border-dashed border-muted/40 !bg-paper"}`}>
             <input
               type="checkbox"
               aria-label={`Include question ${idx + 1}`}

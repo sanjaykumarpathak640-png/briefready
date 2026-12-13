@@ -214,8 +214,9 @@ export default function App() {
       )}
       {a && (
         <main ref={workspaceRef} className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6">
+          <h1 className="sr-only">BriefReady review of the client request</h1>
           {/* summary bar */}
-          <div className="sticky top-0 z-20 -mx-4 mb-4 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 print:static">
+          <div className="z-20 -mx-4 mb-4 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:sticky lg:top-0 print:static">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <ScoreRing value={a.score.value} from={prevScore ?? undefined} />
               <div className="min-w-0">
@@ -427,7 +428,7 @@ function Header({ onHome }: { onHome: () => void }) {
         <button onClick={onHome} className="flex items-center gap-2" aria-label="BriefReady home">
           <Logo />
           <span className="font-display text-xl font-bold tracking-tight text-ink">
-            Brief<span className="text-spark">Ready</span>
+            Brief<span className="text-spark-ink">Ready</span>
           </span>
         </button>
         <nav className="flex items-center gap-4 text-sm text-muted">
