@@ -22,6 +22,20 @@ When the client replies, the brief updates, and anything extra they ask for is f
 5. Open **Client questions**, switch **English / Hinglish**, then **Copy for WhatsApp**.
 6. Open **Client reply** → **Use sample client reply** → **Update brief from reply**. Watch the readiness score rise and the Scope Guard flag new work.
 
+## Round 3 (The Finish): what is new
+
+| Area | Change |
+|---|---|
+| Completeness | **Devanagari Hindi** (vague words, deliverables, features, dates, ₹/हज़ार amounts, who-provides) + a Hindi sample |
+| Completeness | **Add your own item** by selecting words in the message; Quote-Lock rejects words that are not in the message |
+| Completeness | **Share link** (message stored in the link itself; option to hide phone numbers and emails) |
+| Completeness | **Print brief** prints only the brief and checklist; question edits now survive a client reply |
+| Usability | “How to read this” guide; clear message when pasted text has no project details; mobile layout fix |
+| Reliability | 14 new blind test requests; confirmed-field recall 95% → 100%; tests 37 → 80 (see `docs/round3-reliability.md`) |
+| Accessibility | Automated axe-core audit (WCAG 2 A/AA + best practice): **0 issues** on every screen |
+
+Full list: `CHANGELOG.md`.
+
 ## What is built (Round 1 plan → Round 2 status)
 
 | Planned in Round 1 | Status |
@@ -80,16 +94,16 @@ npm run invention-test
 
 Measures, on `data/invention-test.json`:
 
-| Metric | Current result |
+| Metric | Result (26 requests) |
 |---|---|
 | Invented facts (Confirmed items whose quote is not in the request) | **0** |
-| Quote accuracy | **100%** |
-| Vague-term recall | 100% |
-| Missing-decision recall | 100% |
-| Confirmed-field recall | 96–100% |
+| Quote accuracy | **100% (147/147)** |
+| Vague-term recall | 100% (37/37) |
+| Missing-decision recall | 100% (109/109) |
+| Confirmed-field recall | 100% (59/59), up from 95% before the Round 3 fixes |
 
-**Honest note:** the current 12 cases were written by our team while building the engine, so recall numbers are optimistic.
-The next step is to add 30+ real, anonymised client requests from user research, label them blind, and re-run.
+**Honest note:** all 26 requests were written and labelled by our team (14 of them blind, before the Round 3 fixes), so recall numbers are optimistic.
+Next we add real, anonymised client requests from user testing and re-run.
 To compare with a general chatbot, paste the same requests into the chatbot with “Make a project brief from this request”,
 then mark each brief line in `data/chatbot-scoresheet.csv` as found / not found in the request.
 
@@ -103,7 +117,7 @@ See `docs/user-testing.md` (tasks, Google Form questions) and record real result
 npm install
 cp .env.example .env.local   # optional: add GEMINI_API_KEY (Google AI Studio) and/or GROQ_API_KEY
 npm run dev                  # http://localhost:3000
-npm test                     # 37 unit tests (Quote-Lock, no-invention, Vague-Radar, Reply Loop, safety)
+npm test                     # 80 tests (Quote-Lock, no-invention, Vague-Radar incl. Hindi, Reply Loop, share link, safety)
 ```
 
 Without any key the app runs in **Rule engine mode** and every feature still works.
@@ -136,7 +150,7 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 
 ## Privacy, security, oversight
 
-- No sign-up, no server storage. Reviews are kept only in the user's own browser.
+- No sign-up, no server storage. Reviews are kept only in the user's own browser. Share links keep the text in the URL fragment (never sent to a server), with an option to hide phone numbers and emails.
 - Only the optional AI check sends text to the AI provider, with phone numbers and emails masked.
 - API keys stay server-side. Input is capped at 5000 characters; basic per-IP rate limit; Zod validation on input and AI output.
 - Everything is editable: relabel or remove items, edit brief fields and questions, accept or decline new scope. Nothing is sent to the client automatically.
@@ -144,7 +158,9 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 ## Known limitations
 
 - The rule engine covers common phrasing; unusual wording may be missed (the optional AI layer and user relabelling cover this).
-- Hindi in Devanagari script is not yet supported (Roman-script Hinglish is).
+- Devanagari Hindi covers common words; other Indian scripts (Bengali, Tamil…) are not supported yet.
+- The live GitHub Pages site runs the rule engine only; the optional AI check needs a server deploy (Netlify/Vercel).
+- Reviews are saved per browser; share links carry the text inside the URL, so anyone with the link can read it.
 - Rate limiting is per server instance (best effort).
 
 ## Disclosures
