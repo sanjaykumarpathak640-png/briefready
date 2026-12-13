@@ -35,16 +35,16 @@ function Photo({ k, w, className = "", eager = false }: { k: PhotoKey; w: number
 function Mark({ children, note, tone, step, shape = "line", below = false }: { children: ReactNode; note: string; tone: "amber" | "green"; step: number; shape?: "line" | "ring"; below?: boolean }) {
   const color = tone === "amber" ? "var(--pen-amber)" : "var(--pen-green)";
   return (
-    <span className="mk relative inline-block whitespace-nowrap" style={{ ["--d" as string]: `${0.6 + step * 0.55}s` }}>
+    <span className="mk relative inline-block whitespace-nowrap leading-none" style={{ ["--d" as string]: `${0.6 + step * 0.55}s` }}>
       {children}
-      <svg aria-hidden className="mk-stroke pointer-events-none absolute left-[-6%] w-[112%] overflow-visible" style={{ top: shape === "ring" ? "-18%" : "88%", height: shape === "ring" ? "136%" : "14px" }} viewBox="0 0 100 20" preserveAspectRatio="none">
+      <svg aria-hidden className="mk-stroke pointer-events-none absolute left-[-6%] w-[112%] overflow-visible" style={{ top: shape === "ring" ? "-30%" : "100%", height: shape === "ring" ? "160%" : "12px" }} viewBox="0 0 100 20" preserveAspectRatio="none">
         {shape === "ring" ? (
           <path d="M8 10 C 8 1, 92 0, 94 9 C 96 19, 10 20, 5 12 C 3 8, 12 3, 22 3" fill="none" stroke={color} strokeWidth="2.2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         ) : (
           <path d="M2 8 C 25 3, 55 13, 98 6" fill="none" stroke={color} strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         )}
       </svg>
-      <span aria-hidden className={`mk-note absolute left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap font-hand text-[0.74em] leading-none ${below ? "top-[1.75em]" : "top-[-1.5em]"}`} style={{ color }}>
+      <span aria-hidden className={`mk-note absolute left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap font-hand text-[0.74em] leading-none ${below ? "top-[1.45em]" : "top-[-1.25em]"}`} style={{ color }}>
         {note}
       </span>
       <span className="sr-only"> ({note})</span>
