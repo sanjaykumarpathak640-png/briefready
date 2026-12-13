@@ -33,6 +33,7 @@ When the client replies, the brief updates, and anything extra they ask for is f
 | Usability | “How to read this” guide; clear message when pasted text has no project details; mobile layout fix |
 | Reliability | 14 new blind test requests; confirmed-field recall 95% → 100%; tests 37 → 80 (see `docs/round3-reliability.md`) |
 | Accessibility | Automated axe-core audit (WCAG 2 A/AA + best practice): **0 issues** on every screen |
+| Design | New home page (hero with a hand-marked client message, real photos, how it works, languages, who it's for); the tool now lives at `/app` with one-click sample links |
 
 Full list: `CHANGELOG.md`.
 
@@ -170,6 +171,7 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 - **External services:** Google Gemini via Netlify AI Gateway (optional), Groq API (optional fallback), GitHub Pages and Netlify hosting.
 - **AI assistance:** parts of the code and documentation were drafted with an AI coding assistant (Claude by Anthropic) and reviewed, tested and edited by the team.
 - **Data:** sample requests and the test set were written by the team; they are not real client messages.
+- **Photos:** home-page photos are free Unsplash photos (Unsplash License) by Kelum Chathuranga, Dollar Gill, Michal Biernat, Sadia Alam, Anh Tran and Vitaly Gariev, credited in the footer. Fonts: Bricolage Grotesque, Hind and Kalam (Google Fonts, SIL OFL).
 
 ## Team & contributions
 

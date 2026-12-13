@@ -150,6 +150,7 @@ export default function Home() {
         </nav>
       </header>
 
+      <main>
       {/* HERO */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pt-14">
         <div>
@@ -167,7 +168,7 @@ export default function Home() {
               Paste my own
             </Link>
           </div>
-          <p className="mt-6 text-sm text-ink/65">Free, no sign-up. Works in English, Hinglish and हिंदी.</p>
+          <p className="mt-6 text-sm text-ink/75">Free, no sign-up. Works in English, Hinglish and हिंदी.</p>
         </div>
 
         <div className="relative">
@@ -234,7 +235,7 @@ export default function Home() {
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${BASE}/screens/review.jpg`} alt="The BriefReady review screen showing a highlighted client message and labelled items" loading="lazy" className="w-full rounded-2xl ring-1 ring-ink/10 shadow-[0_30px_70px_-40px_rgba(20,22,58,.6)]" />
-            <figcaption className="mt-3 text-sm text-ink/60">The actual review screen, not a mock-up.</figcaption>
+            <figcaption className="mt-3 text-sm text-ink/75">The actual review screen, not a mock-up.</figcaption>
           </figure>
         </div>
       </section>
@@ -321,7 +322,9 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="mx-auto max-w-6xl px-5 py-10 text-sm text-ink/65 sm:px-8">
+      </main>
+
+      <footer className="mx-auto max-w-6xl px-5 py-10 text-sm text-ink/75 sm:px-8">
         <p>
           <b className="text-ink">BriefReady</b> by Team Neural Sparks. A draft for you to check, not a contract. Messages stay in your browser.{" "}
           <a className="underline hover:text-ink" href="https://github.com/sanjaykumarpathak640-png/briefready">Source code</a>
