@@ -63,7 +63,7 @@ export const VAGUE: VagueRule[] = [
   {
     kind: "budget",
     field: "budget",
-    re: /\b(?:cheap|cheaper|cheapest|sasta|sasti|saste|low budget|kam budget|kam paise|affordable|reasonable|budget[- ]friendly|flexible budget|budget (?:is |hai )?(?:flexible|negotiable|open)|negotiable|jo bhi ho|jitna kam ho|best price|minimum price)\b/gi,
+    re: /\b(?:cheap|cheaper|cheapest|sasta|sasti|saste|low budget|kam budget|kam paise|affordable|reasonable|budget[- ]friendly|flexible budget|budget (?:is |hai )?(?:flexible|negotiable|open)|negotiable|jo bhi ho|jitna kam ho|best price|minimum price|free if possible|for free|no budget|free of cost|muft|free me)\b/gi,
     reason: (t) => `"${t}" does not give an amount.`,
   },
   // Hindi (Devanagari script)

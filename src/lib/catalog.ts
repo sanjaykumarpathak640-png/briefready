@@ -128,8 +128,8 @@ export interface DeliverableRule {
 
 export const DELIVERABLES: DeliverableRule[] = [
   { type: "app", re: /\b(?:mobile app|android app|ios app|iphone app|web ?app|app|application)\b/gi, label: (m) => (/web/i.test(m) ? "Web app" : /android|ios|iphone|mobile/i.test(m) ? cap(m) : "App") },
-  { type: "website", re: /\b(?:e-?commerce (?:site|store|website)|online (?:store|shop)|landing page|portfolio (?:site|website)|web ?site|site|web ?page)\b/gi, label: (m) => (/commerce|store|shop/i.test(m) ? "Online store website" : /landing/i.test(m) ? "Landing page" : "Website") },
-  { type: "design", re: /\b(?:logo|branding|brand identity|posters?|banners?|flyers?|brochures?|visiting cards?|business cards?|social media posts?|instagram posts?|thumbnails?|ui design|mockups?|packaging design|menu card design|invitation cards?)\b/gi, label: (m) => cap(m) },
+  { type: "website", re: /\b(?:e-?commerce (?:site|store|website)|online (?:store|shop)|landing page|portfolio (?:site|website)|web ?site|site|web ?page|webiste|websit|wesite|webside|websie)\b/gi, label: (m) => (/commerce|store|shop/i.test(m) ? "Online store website" : /landing/i.test(m) ? "Landing page" : "Website") },
+  { type: "design", re: /\b(?:logo|branding|brand identity|posters?|banners?|flyers?|brochures?|visiting cards?|business cards?|social media posts?|instagram posts?(?!\s*size)|thumbnails?|ui design|mockups?|packaging design|menu card design|invitation cards?)\b/gi, label: (m) => cap(m) },
   { type: "website", re: /(?<![\p{L}\p{M}])(?:वेबसाइट|वेब साइट)(?![\p{L}\p{M}])/gu, label: () => "Website" },
   { type: "app", re: /(?<![\p{L}\p{M}])(?:मोबाइल ऐप|ऐप|एप)(?![\p{L}\p{M}])/gu, label: () => "App" },
   { type: "design", re: /(?<![\p{L}\p{M}])(?:लोगो|पोस्टर|बैनर)(?![\p{L}\p{M}])/gu, label: (m) => (m === "लोगो" ? "Logo" : m === "पोस्टर" ? "Poster" : "Banner") },
@@ -217,6 +217,8 @@ export const FEATURES: FeatureRule[] = [
   { id: "reviews", label: "Reviews / testimonials", re: /\b(?:reviews?|testimonials?|ratings?)\b/gi },
   { id: "instagram", label: "Instagram feed / social links", re: /\b(?:instagram (?:feed|integration|link)|insta feed|social (?:media )?links?)\b/gi },
   { id: "chatbot", label: "Chatbot / live chat", re: /\b(?:chat ?bot|live chat|ai chat)\b/gi },
+  { id: "chat", label: "Chat / messaging", re: /\b(?:in-app chat|chat(?! ?bot| on whatsapp)|messaging)\b/gi },
+  { id: "donate", label: "Donations", re: /\b(?:donate(?: button| now)?|donations?)\b/gi },
   { id: "notifications", label: "Notifications", re: /\b(?:push notifications?|notifications?|notices?|announcements?|sms alerts?|email alerts?|reminders?)\b/gi },
   { id: "search", label: "Search & filters", re: /\b(?:search (?:bar|option|feature)|search|filters?)\b/gi },
   { id: "multilang", label: "Multiple languages", re: /\b(?:hindi (?:and|aur|&) english|english (?:and|aur|&) hindi|multi-?lingual|multiple languages|bilingual)\b/gi },
@@ -265,7 +267,7 @@ export const ASSETS: { re: RegExp; label: string; field: FieldId; core: boolean 
 ];
 
 export const CLIENT_PROVIDES =
-  /\b(?:humare paas|hamare paas|mere paas|apne paas|we (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|i (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|our own|main bhej\w*|hum bhej\w*|bhej (?:denge|dunga|dungi|deta|deti|dete)|de (?:denge|dunga|dungi|deta|deti|dete)|provide kar\w*|share kar\w*|ready hai|available hai|paas hai|(?:provided|supplied) by (?:me|us))\b|हमारे पास|मेरे पास|भेज दूंगा|भेज दूँगा|भेज देंगे|भेज दूंगी|दे दूंगा|दे दूँगा|दे देंगे|हम देंगे|मैं दूंगा/i;
+  /\b(?:humare paas|hamare paas|mere paas|apne paas|we (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|i (?:have|already have|will provide|will send|will share|'ll send|'ll provide|'ll share)|our own|main bhej\w*|hum bhej\w*|bhej (?:denge|dunga|dungi|deta|deti|dete)|de (?:denge|dunga|dungi|deta|deti|dete)|provide kar\w*|share kar\w*|ready hai|available hai|paas hai|(?:provided|supplied) by (?:me|us)|from (?:our|my) (?:own )?(?=raw|photos|footage|clips|videos|content|images)|(?:a |our |my )?(?:volunteer|team member|staff|colleague|team) will (?:write|provide|send|share|give))\b|हमारे पास|मेरे पास|भेज दूंगा|भेज दूँगा|भेज देंगे|भेज दूंगी|दे दूंगा|दे दूँगा|दे देंगे|हम देंगे|मैं दूंगा/i;
 
 export const BUILDER_PROVIDES =
   /\b(?:you (?:will |should |can |need to |have to )?(?:write|arrange|provide|find|buy|shoot|handle|source)|aap(?:ko)? (?:hi )?(?:likh|arrange|kharid|shoot|dekh)\w*|tum(?:ko|he)? (?:hi )?(?:likh|arrange|kharid|shoot|dekh)\w*|(?:aap|tum) hi (?:karo|karna|dekh lo)|arrange (?:kar dena|karna|kar do)|likh (?:dena|do))\b/i;

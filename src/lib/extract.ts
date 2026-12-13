@@ -39,7 +39,7 @@ const BUDGET_CONTEXT = /₹|\brs\b|\binr\b|rupee|lakh|lac|\bbudget|price|cost|pa
 const PAGES_COUNT = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|ek)\s*[- ]?(?:pages?|pager|screens?)\b|\d+\s*(?:पेज|पन्ने|पेजों)(?![\p{L}\p{M}])/giu;
 const PAGES_SINGLE = /\b(?:single[- ]page|one[- ]pager|landing page)\b/gi;
 const PAGE_NAMES = /\b(?:home|about(?: us)?|services|contact(?: us)?|gallery|pricing|faq|careers|blog|team|products?|shop|menu|login|dashboard|profile|cart|checkout|settings)\b/gi;
-const PLATFORM_RE = /\b(?:android|ios|iphone|both platforms?|cross[- ]platform|play ?store|app ?store)\b/gi;
+const PLATFORM_RE = /\b(?:android|ios|iphone|both platforms?|cross[- ]platform|play ?store|app ?store)\b|एंड्रॉइड|एंड्रॉयड|आईफोन|आईओएस/gi;
 const LENGTH_RE = /\b\d+(?:\s*(?:-|to)\s*\d+)?\s*(?:sec(?:ond)?s?|min(?:ute)?s?)\b/gi;
 const FORMATS_RE = /\b(?:a[345]\b|png|jpe?g|pdf|svg|psd|ai file|\d{3,4}\s*[x×]\s*\d{3,4}|instagram (?:post|story) size|(?:post|story|reel) size|print[- ]ready)\b/gi;
 const REVISIONS_RE = /\b(?:\d+|one|two|three|ek|do|teen)\s*(?:rounds? of\s*)?(?:revisions?|changes|iterations|corrections)\b/gi;
@@ -68,7 +68,7 @@ export function detectType(text: string): ProjectType {
   for (const d of DELIVERABLES) {
     for (const m of text.matchAll(rx(d.re))) {
       const c = clauseAt(cls, m.index!);
-      if (c && CLIENT_PROVIDES.test(c.text)) continue;
+      if (c && suppliedOnly(c.text)) continue;
       if (!best || m.index! < best.idx) best = { type: d.type, idx: m.index! };
       break;
     }
@@ -128,7 +128,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
     for (const m of text.matchAll(rx(d.re))) {
       const a = { start: m.index!, end: m.index! + m[0].length };
       const c = clauseAt(cls, a.start);
-      if (c && (CLIENT_PROVIDES.test(c.text) || BUILDER_PROVIDES.test(c.text) && /logo/i.test(m[0]))) continue;
+      if (c && (suppliedOnly(c.text) || (BUILDER_PROVIDES.test(c.text) && /logo/i.test(m[0])))) continue;
       if (deliverables.some((x) => x.label.toLowerCase() === d.label(m[0]).toLowerCase())) continue;
       if (deliverables.some((x) => a.start < x.anchor.end && x.anchor.start < a.end)) continue;
       deliverables.push({ label: d.label(m[0]), type: d.type, anchor: a });
@@ -302,7 +302,7 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
     if (m) add({ field: "platform", label: `Platform: ${m[0]}`, status: "confirmed", anchor: span(m), value: m[0], reason: "The client names the platform.", extra: { core: true } });
   }
   if (type === "design") {
-    const m = firstOf([FORMATS_RE]);
+    const m = firstOf([FORMATS_RE], undefined, true);
     if (m) add({ field: "formats", label: `Format: ${m[0]}`, status: "confirmed", anchor: span(m), value: m[0], reason: "The client names a size or format.", extra: { core: true } });
   }
   {
@@ -341,6 +341,12 @@ export function extract(text: string, type: ProjectType, from: "request" | "repl
   }
 
   return items.sort((a, b) => (a.anchor?.start ?? 0) - (b.anchor?.start ?? 0));
+}
+
+/** A clause where the client only says they will SUPPLY something ("Logo humare paas hai"), not ask for it to be made. */
+const MAKE_VERB = /\b(?:edit|make|create|build|design|develop|need|want|banana|banani|banwana|chahiye|bana do|bana dena|redesign)\b|बनाना|बनानी|चाहिए|बना दो/i;
+function suppliedOnly(clause: string): boolean {
+  return CLIENT_PROVIDES.test(clause) && !MAKE_VERB.test(clause);
 }
 
 /** Global copy of a regex that keeps its other flags (the Unicode flag matters for Hindi). */
