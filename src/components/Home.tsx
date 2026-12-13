@@ -44,7 +44,7 @@ function Mark({ children, note, tone, step, shape = "line", below = false }: { c
           <path d="M2 8 C 25 3, 55 13, 98 6" fill="none" stroke={color} strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         )}
       </svg>
-      <span aria-hidden className={`mk-note absolute left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap font-hand text-[0.74em] leading-none ${below ? "top-[1.45em]" : "top-[-1.25em]"}`} style={{ color }}>
+      <span aria-hidden className={`mk-note absolute left-1/2 -translate-x-1/2 -rotate-3 whitespace-nowrap font-hand text-[0.74em] leading-none ${below ? "top-[1.8em]" : "top-[-1.25em]"}`} style={{ color }}>
         {note}
       </span>
       <span className="sr-only"> ({note})</span>
