@@ -6,8 +6,9 @@ import { TYPE_LABEL } from "@/lib/catalog";
 import type { BriefEdits, QuestionEdits } from "@/lib/export";
 import { SAMPLES } from "@/lib/samples";
 import type { Analysis, Item, Lang, ProjectType, ReplyResult, Status } from "@/lib/types";
-import { Highlighted, ScoreRing, StatusChip } from "./parts";
-import { BriefTab, QuestionsTab, ReplyTab, ReviewTab } from "./tabs";
+import { makeShareUrl, readShareHash, type SharePayload } from "@/lib/share";
+import { CopyButton, Highlighted, ScoreRing, StatusChip } from "./parts";
+import { AddItem, BriefTab, QuestionsTab, ReplyTab, ReviewTab } from "./tabs";
 
 type Tab = "review" | "brief" | "questions" | "reply";
 type AiState = "idle" | "loading" | "on" | "off" | "error";
@@ -29,6 +30,11 @@ export default function App() {
   const [replyText, setReplyText] = useState("");
   const [prevScore, setPrevScore] = useState<number | null>(null);
   const [sampleId, setSampleId] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [prefill, setPrefill] = useState<{ quote: string; from: "request" | "reply" } | null>(null);
+  const [showGuide, setShowGuide] = useState(true);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [hidePII, setHidePII] = useState(true);
   const runId = useRef(0);
   const workspaceRef = useRef<HTMLDivElement>(null);
 
@@ -69,6 +75,32 @@ export default function App() {
     }
   }, [a, input, lang, briefEdits, qEdits, checked, replyText, sampleId]);
 
+  const loadShared = (p: SharePayload) => {
+    let next = analyzeRequest(p.q, p.t ?? "auto");
+    let rr: ReplyResult | null = null;
+    if (p.r) {
+      rr = analyzeReply(next, p.r);
+      setPrevScore(next.score.value);
+      next = applyReply(next, rr);
+    }
+    setInput(p.q);
+    setA(next);
+    setReplyResult(rr);
+    setReplyText(rr?.reply ?? "");
+    setReply(p.r ?? "");
+    setTab("review");
+    setAiState("off");
+    setLang(/[\u0900-\u097F]|\b(?:hai|chahiye|bhi|karna|banana|kya|mera|meri|humare|jaldi)\b/i.test(p.q) ? "hi" : "en");
+  };
+
+  // Open a review shared by link (#r=…). The text lives in the link itself; nothing is uploaded.
+  useEffect(() => {
+    const p = readShareHash(window.location.hash);
+    if (!p) return;
+    const t = setTimeout(() => loadShared(p), 0);
+    return () => clearTimeout(t);
+  }, []);
+
   const run = useCallback(
     async (text: string, type: ProjectType | "auto", sid: string | null) => {
       if (!text.trim()) return;
@@ -83,8 +115,10 @@ export default function App() {
       setReplyResult(null);
       setReplyText("");
       setPrevScore(null);
+      setAddOpen(false);
+      setPrefill(null);
       setSampleId(sid);
-      setLang(sid && SAMPLES.find((s) => s.id === sid)?.lang === "Hinglish" ? "hi" : /\b(?:hai|chahiye|bhi|karna|banana|kya|mera|meri|humare|jaldi)\b/i.test(text) ? "hi" : "en");
+      setLang(sid && SAMPLES.find((s) => s.id === sid)?.lang === "Hinglish" ? "hi" : /[\u0900-\u097F]|\b(?:hai|chahiye|bhi|karna|banana|kya|mera|meri|humare|jaldi)\b/i.test(text) ? "hi" : "en");
       if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") {
         setAiState("off");
         requestAnimationFrame(() => workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -125,7 +159,23 @@ export default function App() {
     setA(applyReply(a, rr));
     setReplyResult(rr);
     setReplyText(rr.reply);
-    setQEdits({});
+  };
+  const onAdd = (item: Item) => {
+    update((its) => [...its, item]);
+    setAddOpen(false);
+    setPrefill(null);
+    setHover(item.id);
+    setTimeout(() => document.getElementById(`item-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  };
+  /** Selecting words in the message opens "Add item" with those words. */
+  const onSelectText = (from: "request" | "reply") => (e: React.MouseEvent<HTMLDivElement>) => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !e.currentTarget.contains(sel.anchorNode)) return;
+    const t = sel.toString().replace(/\s+/g, " ").trim();
+    if (t.length < 2 || t.length > 200) return;
+    setPrefill({ quote: t, from });
+    setAddOpen(true);
+    setTab("review");
   };
   const pick = (id: string) => {
     setHover(id);
@@ -185,10 +235,30 @@ export default function App() {
                 </div>
               </div>
               <AiBadge state={aiState} a={a} />
-              <div className="ml-auto flex gap-2 print:hidden">
+              <div className="relative ml-auto flex flex-wrap gap-2 print:hidden">
                 <button className="btn-secondary" onClick={() => { setA(null); window.scrollTo({ top: 0 }); }}>
                   ← New request
                 </button>
+                <button className="btn-secondary" aria-expanded={shareOpen} onClick={() => setShareOpen((v) => !v)}>
+                  🔗 Share
+                </button>
+                {shareOpen && (
+                  <div className="absolute right-0 top-11 z-30 w-80 rounded-xl border border-line bg-white p-4 text-sm shadow-xl">
+                    <p className="font-semibold text-ink">Share this review</p>
+                    <p className="mt-1 text-xs text-muted">The message is stored inside the link itself. Nothing is uploaded, but anyone with the link can read it.</p>
+                    <label className="mt-3 flex items-center gap-2 text-xs text-ink">
+                      <input type="checkbox" className="h-4 w-4 accent-[var(--indigo)]" checked={hidePII} onChange={(e) => setHidePII(e.target.checked)} />
+                      Hide phone numbers and emails
+                    </label>
+                    <div className="mt-3 flex gap-2">
+                      <CopyButton
+                        label="Copy link"
+                        text={() => makeShareUrl(window.location.origin + window.location.pathname, { q: a.request, t: a.projectType, r: replyText || undefined }, hidePII)}
+                      />
+                      <button className="text-xs text-muted underline" onClick={() => setShareOpen(false)}>Close</button>
+                    </div>
+                  </div>
+                )}
                 <button className="btn-primary" onClick={() => setTab("questions")}>
                   {sendQs ? `Send ${sendQs} question${sendQs === 1 ? "" : "s"} →` : "View questions →"}
                 </button>
@@ -196,19 +266,38 @@ export default function App() {
             </div>
           </div>
 
+          {a.items.every((i) => i.status === "missing") && (
+            <div role="status" className="mb-4 rounded-xl border border-warn/30 bg-warn-bg/70 px-4 py-3 text-sm text-ink">
+              <b>No project details found in this text.</b> Paste the client&apos;s actual request (what they want built, by when, for how much). Everything is shown as Missing, so the questions below cover the basics.
+            </div>
+          )}
+          {showGuide && (
+            <div className="mb-4 flex flex-wrap items-start gap-x-6 gap-y-2 rounded-xl border border-indigo/15 bg-white px-4 py-3 text-[13px] text-ink/85 print:hidden">
+              <span className="font-semibold text-indigo">How to read this:</span>
+              <span><StatusChip status="confirmed" small /> the client said it (quote shown)</span>
+              <span><StatusChip status="unclear" small /> vague or open, so ask</span>
+              <span><StatusChip status="missing" small /> never mentioned</span>
+              <span>Select any words in the message to add your own item.</span>
+              <button className="ml-auto text-xs font-semibold text-indigo underline" onClick={() => setShowGuide(false)}>Got it</button>
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             {/* original text */}
             <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
               <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,.02)]">
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Client request · original words</h2>
-                  <span className="text-[11px] text-muted">click a highlight</span>
+                  <span className="text-[11px] text-muted">click a highlight · select words to add</span>
                 </div>
-                <Highlighted text={a.request} items={a.items} from="request" hoverId={hoverId} onPick={pick} />
+                <div onMouseUp={onSelectText("request")}>
+                  <Highlighted text={a.request} items={a.items} from="request" hoverId={hoverId} onPick={pick} />
+                </div>
                 {replyText && (
                   <>
                     <h2 className="mb-2 mt-5 border-t border-line pt-4 text-xs font-semibold uppercase tracking-wider text-muted">Client reply</h2>
-                    <Highlighted text={replyText} items={a.items} from="reply" hoverId={hoverId} onPick={pick} />
+                    <div onMouseUp={onSelectText("reply")}>
+                      <Highlighted text={replyText} items={a.items} from="reply" hoverId={hoverId} onPick={pick} />
+                    </div>
                   </>
                 )}
                 <div className="mt-4 flex flex-wrap gap-3 border-t border-line pt-3 text-[11px] text-muted">
@@ -246,7 +335,18 @@ export default function App() {
                   </button>
                 ))}
               </div>
-              {tab === "review" && <ReviewTab a={a} hoverId={hoverId} setHover={setHover} onRelabel={onRelabel} onDelete={onDelete} onScope={onScope} />}
+              {tab === "review" && (
+                <>
+                  {addOpen ? (
+                    <AddItem key={prefill?.quote ?? "blank"} a={a} replyText={replyText} prefill={prefill} onAdd={onAdd} onClose={() => { setAddOpen(false); setPrefill(null); }} />
+                  ) : (
+                    <button className="btn-secondary mb-4" onClick={() => setAddOpen(true)}>
+                      ＋ Add a point the review missed
+                    </button>
+                  )}
+                  <ReviewTab a={a} hoverId={hoverId} setHover={setHover} onRelabel={onRelabel} onDelete={onDelete} onScope={onScope} />
+                </>
+              )}
               {tab === "brief" && (
                 <BriefTab
                   a={a}

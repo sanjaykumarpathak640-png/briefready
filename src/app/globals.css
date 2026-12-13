@@ -90,3 +90,12 @@ body {
 @media print {
   body { background: white; }
 }
+
+/* "Print brief" prints only the brief and checklist */
+@media print {
+  body.print-brief * { visibility: hidden; }
+  body.print-brief #brief-print,
+  body.print-brief #brief-print * { visibility: visible; }
+  body.print-brief #brief-print { position: absolute; left: 0; top: 0; width: 100%; }
+  body.print-brief #brief-print .print\:hidden { display: none; }
+}

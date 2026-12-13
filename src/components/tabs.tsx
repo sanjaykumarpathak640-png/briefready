@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { FIELDS } from "@/lib/catalog";
+import { verifyQuote } from "@/lib/quoteLock";
+import { uid } from "@/lib/text";
 import { TBC } from "@/lib/analyze";
 import { briefMarkdown, briefText, briefValue, effectiveQuestions, questionsMessage, type BriefEdits, type QuestionEdits } from "@/lib/export";
-import type { Analysis, Item, Lang, ReplyResult, Status } from "@/lib/types";
+import type { Analysis, FieldId, Item, Lang, ReplyResult, Status } from "@/lib/types";
 import { CopyButton, SourceBadge, STATUS_META, StatusChip } from "./parts";
 
 /* ------------------------------- Review tab ------------------------------- */
@@ -175,7 +178,7 @@ export function BriefTab({
     URL.revokeObjectURL(url);
   };
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" id="brief-print">
       <div className="rounded-xl border border-line bg-white">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
           <div>
@@ -188,8 +191,19 @@ export function BriefTab({
             <button className="btn-secondary" onClick={download}>
               ⤓ .md
             </button>
-            <button className="btn-secondary" onClick={() => window.print()}>
-              ⎙ Print / PDF
+            <button
+              className="btn-secondary"
+              onClick={() => {
+                document.body.classList.add("print-brief");
+                const done = () => {
+                  document.body.classList.remove("print-brief");
+                  window.removeEventListener("afterprint", done);
+                };
+                window.addEventListener("afterprint", done);
+                window.print();
+              }}
+            >
+              ⎙ Print brief / PDF
             </button>
           </div>
         </div>
@@ -453,6 +467,99 @@ export function ReplyTab({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+/* ------------------------------ Add your own item ------------------------------ */
+
+export function AddItem({
+  a,
+  replyText,
+  prefill,
+  onAdd,
+  onClose,
+}: {
+  a: Analysis;
+  replyText: string;
+  prefill: { quote: string; from: "request" | "reply" } | null;
+  onAdd: (i: Item) => void;
+  onClose: () => void;
+}) {
+  const [field, setField] = useState<FieldId>("features");
+  const [status, setStatus] = useState<"confirmed" | "unclear">("confirmed");
+  const [quote, setQuote] = useState(prefill?.quote ?? "");
+  const [label, setLabel] = useState("");
+  const [err, setErr] = useState("");
+  const submit = () => {
+    const sources: ["request" | "reply", string][] = [["request", a.request]];
+    if (replyText) sources.push(["reply", replyText]);
+    if (prefill?.from === "reply") sources.reverse();
+    for (const [from, text] of sources) {
+      const check = verifyQuote(text, quote);
+      if (check.ok && check.span) {
+        const words = text.slice(check.span.start, check.span.end);
+        const name = label.trim() || (field === "features" ? words : `${FIELDS[field].label}: ${words}`);
+        onAdd({
+          id: uid("u"),
+          field,
+          label: name.length > 80 ? name.slice(0, 77) + "…" : name,
+          status,
+          quote: words,
+          span: check.span,
+          anchor: check.span,
+          from,
+          value: label.trim() || words,
+          reason: status === "confirmed" ? "Added by you from the client's words." : "Added by you as an open point to ask about.",
+          source: "user",
+          verified: true,
+          quoteMethod: check.method,
+          core: true,
+          questionKey: status === "unclear" ? `field:${field}` : undefined,
+        });
+        return;
+      }
+    }
+    setErr("Quote-Lock: these words are not in the client's message. Copy them exactly, or select them in the message on the left.");
+  };
+  return (
+    <div className="mb-5 rounded-xl border border-indigo/30 bg-indigo/5 p-4">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h3 className="font-semibold text-ink">Add a point the review missed</h3>
+        <button className="text-xs text-muted underline" onClick={onClose}>
+          Close
+        </button>
+      </div>
+      <p className="mb-3 text-xs text-muted">Quote-Lock still applies: you can only add words that really appear in the message or reply.</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <label className="text-xs font-medium text-muted">
+          Exact words from the message
+          <input value={quote} onChange={(e) => { setQuote(e.target.value); setErr(""); }} className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink" placeholder="e.g. notes download kar sake" />
+        </label>
+        <label className="text-xs font-medium text-muted">
+          Short name (optional)
+          <input value={label} onChange={(e) => setLabel(e.target.value)} className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink" placeholder="e.g. Notes download" />
+        </label>
+        <label className="text-xs font-medium text-muted">
+          Type
+          <select value={field} onChange={(e) => setField(e.target.value as FieldId)} className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink">
+            {(Object.keys(FIELDS) as FieldId[]).map((f) => (
+              <option key={f} value={f}>{FIELDS[f].label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="text-xs font-medium text-muted">
+          Label
+          <select value={status} onChange={(e) => setStatus(e.target.value as "confirmed" | "unclear")} className="mt-1 w-full rounded-md border border-line bg-white px-2 py-1.5 text-sm text-ink">
+            <option value="confirmed">Confirmed: the client clearly said it</option>
+            <option value="unclear">Unclear: ask the client about it</option>
+          </select>
+        </label>
+      </div>
+      {err && <p role="alert" className="mt-2 text-sm font-medium text-miss">{err}</p>}
+      <button className="btn-primary mt-3" disabled={!quote.trim()} onClick={submit}>
+        Add item
+      </button>
     </div>
   );
 }
