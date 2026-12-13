@@ -136,5 +136,5 @@ export function Highlighted({
 
 export function SourceBadge({ item }: { item: Item }) {
   const map = { rule: "Rule engine", ai: "AI", user: "Edited by you", reply: "Client reply" } as const;
-  return <span className="rounded border border-line px-1.5 py-0.5 text-[10.5px] font-medium text-muted">{map[item.source]}</span>;
+  return <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-medium text-ink/65">{map[item.source]}</span>;
 }

@@ -52,7 +52,7 @@ function Mark({ children, note, tone, step, shape = "line", below = false }: { c
   );
 }
 
-function MarkedMessage() {
+export function MarkedMessage({ dark = false }: { dark?: boolean }) {
   return (
     <figure className="relative">
       <div className="chat relative max-w-[31rem] rounded-[22px] rounded-bl-[6px] bg-white px-6 pb-4 pt-8 text-[1.18rem] leading-[3.1] text-ink shadow-[0_24px_60px_-28px_rgba(20,22,58,.55)] sm:text-[1.3rem]">
@@ -63,7 +63,7 @@ function MarkedMessage() {
         </p>
         <span className="mt-1 block text-right text-xs text-[#667085]">10:42 pm ✓✓</span>
       </div>
-      <figcaption className="mk mk-late mt-4 -rotate-1 font-hand text-[1.35rem] leading-snug text-[var(--pen-red)]" style={{ ["--d" as string]: "3.6s" }}>
+      <figcaption className={`mk mk-late mt-4 -rotate-1 font-hand text-[1.35rem] leading-snug ${dark ? "text-[#ffb4ab]" : "text-[var(--pen-red)]"}`} style={{ ["--d" as string]: "3.6s" }}>
         Pages? Photos kaun dega? Hosting? Kuch nahi bataya.
       </figcaption>
     </figure>

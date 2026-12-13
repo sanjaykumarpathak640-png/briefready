@@ -55,9 +55,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 0.6rem;
+  border-radius: 9999px;
   background: var(--indigo);
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 1.05rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: white;
@@ -77,10 +77,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  border-radius: 0.6rem;
+  border-radius: 9999px;
   border: 1px solid var(--line);
   background: white;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 1rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink);
@@ -117,4 +117,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .home .mk-stroke path { animation: none; stroke-dashoffset: 0; }
   .home .mk-note, .home .mk-late { animation: none; opacity: 1; }
+}
+
+/* Chat wallpaper behind client messages */
+.chat-wall {
+  background-color: #eef1f8;
+  background-image: radial-gradient(rgba(43, 47, 143, 0.07) 1px, transparent 1.2px), radial-gradient(rgba(43, 47, 143, 0.05) 1px, transparent 1.2px);
+  background-size: 22px 22px, 22px 22px;
+  background-position: 0 0, 11px 11px;
 }
