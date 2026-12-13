@@ -212,7 +212,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--sky)] text-ink">
+    <div className="aurora min-h-screen text-ink">
       <Header onNew={a ? goNew : undefined} />
       {!a && (
         <Composer
@@ -236,34 +236,34 @@ export default function App() {
           <h1 className="sr-only">BriefReady review of the client request</h1>
 
           {/* project header */}
-          <div className="border-b border-ink/10 bg-white/85 backdrop-blur lg:sticky lg:top-0 lg:z-20 print:static">
+          <div className="band text-white shadow-[0_20px_40px_-30px_rgba(23,25,43,.9)] lg:sticky lg:top-0 lg:z-20 print:static">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-4 px-5 py-4 sm:px-8">
               <div className="w-full min-w-0 md:w-auto md:flex-1">
-                <p className="text-[13px] text-muted">
-                  <button className="hover:text-ink hover:underline" onClick={goNew}>Reviews</button> <span aria-hidden>/</span> {TYPE_LABEL[a.projectType]}
+                <p className="text-[13px] text-white/70">
+                  <button className="hover:text-white hover:underline" onClick={goNew}>Reviews</button> <span aria-hidden>/</span> {TYPE_LABEL[a.projectType]}
                 </p>
-                <p className="truncate font-display text-[1.55rem] font-bold leading-tight tracking-[-0.01em]">{title}</p>
+                <p className="truncate font-display text-[1.6rem] font-bold leading-tight tracking-[-0.01em] text-white">{title}</p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
                   <AiBadge state={aiState} a={a} />
-                  {replyText && <span className="rounded-full bg-scope-bg px-2.5 py-0.5 text-xs font-semibold text-scope">Client replied</span>}
+                  {replyText && <span className="pop-in rounded-full bg-[#d9ceff] px-2.5 py-0.5 text-xs font-semibold text-[#3b2696]">Client replied</span>}
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <ScoreRing value={a.score.value} from={prevScore ?? undefined} size={62} />
+                <ScoreRing value={a.score.value} from={prevScore ?? undefined} size={66} dark />
                 <div className="w-52 max-w-[calc(100vw-8rem)]">
-                  <p className="text-[13px] text-ink">
-                    <b>{a.score.confirmed}</b> of {a.score.total} key decisions confirmed
+                  <p className="text-[13px] text-white/85">
+                    <b className="text-white">{a.score.confirmed}</b> of {a.score.total} key decisions confirmed
                   </p>
-                  <Breakdown c={counts} />
+                  <Breakdown c={counts} dark />
                 </div>
               </div>
 
               <div className="relative flex flex-wrap gap-2 print:hidden">
-                <button className="btn-secondary" onClick={goNew}>← New request</button>
-                <button className="btn-secondary" aria-expanded={shareOpen} onClick={() => setShareOpen((v) => !v)}>🔗 Share</button>
+                <button className="btn-secondary !border-white/20 !bg-white/10 !text-white hover:!bg-white/20" onClick={goNew}>← New request</button>
+                <button className="btn-secondary !border-white/20 !bg-white/10 !text-white hover:!bg-white/20" aria-expanded={shareOpen} onClick={() => setShareOpen((v) => !v)}>🔗 Share</button>
                 {shareOpen && (
-                  <div className="absolute left-0 top-12 z-30 w-[min(22rem,calc(100vw-2.5rem))] sm:left-auto sm:right-0 rounded-2xl border border-ink/10 bg-white p-5 text-sm shadow-[0_30px_60px_-30px_rgba(23,25,43,.5)]">
+                  <div className="pop-in absolute left-0 top-12 z-30 w-[min(22rem,calc(100vw-2.5rem))] origin-top-right rounded-2xl border border-ink/10 bg-white p-5 text-sm text-ink shadow sm:left-auto sm:right-0 shadow-[0_30px_60px_-30px_rgba(23,25,43,.5)]">
                     <p className="font-display text-base font-bold text-ink">Share this review</p>
                     <p className="mt-1 text-[13px] leading-5 text-muted">The message is stored inside the link itself. Nothing is uploaded, but anyone with the link can read it.</p>
                     <label className="mt-4 flex items-center gap-2 text-[13px] text-ink">
@@ -280,7 +280,7 @@ export default function App() {
                     </div>
                   </div>
                 )}
-                <button className="btn-primary" onClick={() => setTab("questions")}>
+                <button className="btn-primary !bg-none !bg-[var(--mango)] !text-ink !shadow-[0_10px_24px_-10px_rgba(255,176,32,.9)] hover:!bg-[#ffc24d]" onClick={() => setTab("questions")}>
                   {sendQs ? `Send ${sendQs} question${sendQs === 1 ? "" : "s"} →` : "View questions →"}
                 </button>
               </div>
@@ -294,13 +294,13 @@ export default function App() {
               </div>
             )}
             {showGuide && (
-              <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl bg-ink px-5 py-3.5 text-[13.5px] text-white/85 print:hidden">
-                <span className="font-display font-bold text-white">How to read this</span>
-                <span className="inline-flex items-center gap-2"><Dot c="var(--ok)" /> Confirmed: the client said it, quote shown</span>
-                <span className="inline-flex items-center gap-2"><Dot c="var(--spark)" /> Unclear: vague or open, so ask</span>
-                <span className="inline-flex items-center gap-2"><Dot c="#ff8a80" /> Missing: never mentioned</span>
-                <span className="text-white/70">Select any words in the message to add your own point.</span>
-                <button className="ml-auto rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white hover:bg-white/20" onClick={() => setShowGuide(false)}>Got it</button>
+              <div className="panel-in mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-ink/10 bg-white/90 px-4 py-3 text-[13.5px] text-ink/80 shadow-[0_10px_30px_-26px_rgba(23,25,43,.6)] print:hidden">
+                <span className="mr-1 font-display font-bold text-ink">How to read this</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-bg px-3 py-1 text-ok"><b>✓ Confirmed</b> the client said it</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-warn-bg px-3 py-1 text-warn"><b>? Unclear</b> vague, so ask</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-miss-bg px-3 py-1 text-miss"><b>! Missing</b> never mentioned</span>
+                <span className="text-muted">Tip: select words in the message to add a point.</span>
+                <button className="ml-auto rounded-full bg-ink px-3.5 py-1 text-xs font-semibold text-white hover:bg-indigo" onClick={() => setShowGuide(false)}>Got it</button>
               </div>
             )}
 
@@ -308,8 +308,9 @@ export default function App() {
               {/* the conversation */}
               <aside className="min-w-0 lg:sticky lg:top-36 lg:self-start">
                 <div className="overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_24px_50px_-36px_rgba(23,25,43,.6)]">
+                  <div className="status-stripe" aria-hidden />
                   <div className="flex items-center gap-3 border-b border-ink/10 px-5 py-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-indigo text-sm font-bold text-white" aria-hidden>C</span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--grad-brand)] text-sm font-bold text-white" aria-hidden>C</span>
                     <div className="min-w-0">
                       <h2 className="font-semibold leading-tight text-ink">Client message</h2>
                       <p className="text-xs text-muted">Original words · click a highlight, or select words to add a point</p>
@@ -337,7 +338,7 @@ export default function App() {
                     {replyText && <Legend cls="bg-scope-bg decoration-scope" label="New scope" />}
                   </div>
                 </div>
-                <div className="mt-4 flex gap-3 rounded-2xl border border-indigo/15 bg-white px-5 py-4 text-[13.5px] leading-5 text-ink/80">
+                <div className="mt-4 flex gap-3 rounded-2xl border border-indigo/15 bg-gradient-to-br from-white to-[#f1efff] px-5 py-4 text-[13.5px] leading-5 text-ink/80">
                   <span aria-hidden className="text-lg">🔒</span>
                   <p>
                     <b className="text-indigo">No quote, no claim.</b> Every Confirmed or Unclear point links to words Quote-Lock found in this text. Nothing the client did not say goes into the brief.
@@ -350,31 +351,35 @@ export default function App() {
                 <div role="tablist" aria-label="Results" className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-white p-1.5 shadow-[0_10px_30px_-26px_rgba(23,25,43,.6)] sm:grid-cols-4 print:hidden">
                   {(
                     [
-                      ["review", "Review", `${a.items.length}`, "M4 12l5 5L20 6"],
-                      ["brief", "Brief & checklist", "", "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"],
-                      ["questions", "Client questions", `${openQs}`, "M4 5h16v11H9l-5 4z"],
-                      ["reply", "Client reply", counts.newscope ? `+${counts.newscope}` : "", "M10 8L4 13l6 5M4 13h11a5 5 0 015 5"],
-                    ] as [Tab, string, string, string][]
-                  ).map(([k, label, n, d]) => (
+                      ["review", "Review", `${a.items.length}`, "M4 12l5 5L20 6", "#2b2f8f", "#e7e8ff"],
+                      ["brief", "Brief & checklist", "", "M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6", "#12764a", "#def3e8"],
+                      ["questions", "Client questions", `${openQs}`, "M4 5h16v11H9l-5 4z", "#0b6b5f", "#d7f3ee"],
+                      ["reply", "Client reply", counts.newscope ? `+${counts.newscope}` : "", "M10 8L4 13l6 5M4 13h11a5 5 0 015 5", "#5b3cc4", "#ebe5ff"],
+                    ] as [Tab, string, string, string, string, string][]
+                  ).map(([k, label, n, d, col, tint]) => (
                     <button
                       key={k}
                       role="tab"
                       aria-selected={tab === k}
                       onClick={() => setTab(k)}
-                      className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition ${tab === k ? "bg-ink text-white shadow-md" : "text-ink/70 hover:bg-[var(--sky)] hover:text-ink"}`}
+                      style={tab === k ? { background: col, boxShadow: `0 10px 22px -12px ${col}` } : undefined}
+                      className={`flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[.97] ${tab === k ? "text-white" : "text-ink/75 hover:bg-[var(--sky)] hover:text-ink"}`}
                     >
-                      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+                      <span className="grid h-6 w-6 place-items-center rounded-full transition-colors" style={{ background: tab === k ? "rgba(255,255,255,.2)" : tint, color: tab === k ? "#fff" : col }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+                      </span>
                       {label}
-                      {n && <span className={`rounded-full px-1.5 text-[11px] ${tab === k ? "bg-white/20" : "bg-[var(--sky)]"}`}>{n}</span>}
+                      {n && <span className={`rounded-full px-1.5 text-[11px] ${tab === k ? "bg-white/25" : "bg-[var(--sky)]"}`}>{n}</span>}
                     </button>
                   ))}
                 </div>
+                <div key={tab} className="panel-in">
                 {tab === "review" && (
                   <>
                     {addOpen ? (
                       <AddItem key={prefill?.quote ?? "blank"} a={a} replyText={replyText} prefill={prefill} onAdd={onAdd} onClose={() => { setAddOpen(false); setPrefill(null); }} />
                     ) : (
-                      <button className="mb-5 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-indigo/25 bg-white/60 px-4 py-3 text-sm font-semibold text-indigo hover:border-indigo/50 hover:bg-white" onClick={() => setAddOpen(true)}>
+                      <button className="mb-5 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-violet/35 bg-white/70 px-4 py-3 text-sm font-semibold text-indigo transition hover:border-violet/70 hover:bg-[#f6f3ff] active:scale-[.99]" onClick={() => setAddOpen(true)}>
                         ＋ Add a point the review missed
                       </button>
                     )}
@@ -405,6 +410,7 @@ export default function App() {
                 {tab === "reply" && (
                   <ReplyTab a={a} reply={reply} setReply={setReply} sampleReply={sample?.reply} onUpdate={onReply} result={replyResult} prevScore={prevScore} lang={lang} onScope={onScope} />
                 )}
+                </div>
               </section>
             </div>
           </div>
@@ -419,20 +425,20 @@ function Dot({ c }: { c: string }) {
   return <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c }} />;
 }
 
-function Breakdown({ c }: { c: { confirmed: number; unclear: number; missing: number; newscope: number } }) {
+function Breakdown({ c, dark = false }: { c: { confirmed: number; unclear: number; missing: number; newscope: number }; dark?: boolean }) {
   const total = c.confirmed + c.unclear + c.missing + c.newscope || 1;
   const seg = [
-    ["var(--ok)", c.confirmed, "Confirmed"],
-    ["var(--spark)", c.unclear, "Unclear"],
-    ["#e5484d", c.missing, "Missing"],
-    ["var(--scope)", c.newscope, "New scope"],
+    [dark ? "#3ddc84" : "var(--ok)", c.confirmed, "Confirmed"],
+    ["var(--mango)", c.unclear, "Unclear"],
+    [dark ? "#ff7a6e" : "#e5484d", c.missing, "Missing"],
+    [dark ? "#a993ff" : "var(--scope)", c.newscope, "New scope"],
   ] as const;
   return (
     <div className="mt-1.5">
-      <div className="flex h-2 overflow-hidden rounded-full bg-ink/10" aria-hidden>
-        {seg.map(([col, n], k) => n > 0 && <span key={k} style={{ width: `${(n / total) * 100}%`, background: col }} />)}
+      <div className={`flex h-2 gap-0.5 overflow-hidden rounded-full ${dark ? "bg-white/15" : "bg-ink/10"}`} aria-hidden>
+        {seg.map(([col, n], k) => n > 0 && <span key={k} className="transition-[width] duration-700 ease-out first:rounded-l-full last:rounded-r-full" style={{ width: `${(n / total) * 100}%`, background: col }} />)}
       </div>
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[12px] text-muted">
+      <p className={`mt-1.5 flex flex-wrap gap-x-3 text-[12px] ${dark ? "text-white/80" : "text-muted"}`}>
         {seg.map(([col, n, l], k) => (n > 0 || k < 3) && (
           <span key={l} className="inline-flex items-center gap-1"><Dot c={col} /> {n} {l}</span>
         ))}
@@ -473,7 +479,7 @@ function AiBadge({ state, a }: { state: AiState; a: Analysis }) {
 
 function Header({ onNew }: { onNew?: () => void }) {
   return (
-    <header className="border-b border-ink/10 bg-white print:hidden">
+    <header className="border-b border-ink/10 bg-white/80 backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="BriefReady home">
           <Logo />
@@ -483,7 +489,7 @@ function Header({ onNew }: { onNew?: () => void }) {
           <Link href="/" className="hover:text-ink">Home</Link>
           <Link href="/#how" className="hidden hover:text-ink sm:inline">How it works</Link>
           {onNew ? (
-            <button onClick={onNew} className="rounded-full bg-ink px-4 py-1.5 font-semibold text-white hover:bg-indigo">New review</button>
+            <button onClick={onNew} className="btn-primary">New review</button>
           ) : (
             <span className="hidden rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold text-ink sm:inline">No quote, no claim.</span>
           )}
@@ -496,7 +502,8 @@ function Header({ onNew }: { onNew?: () => void }) {
 function Logo() {
   return (
     <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden>
-      <rect x="3" y="3" width="26" height="26" rx="7" fill="var(--indigo)" />
+      <defs><linearGradient id="lg-app" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b40d6" /><stop offset="1" stopColor="#6d4ae0" /></linearGradient></defs>
+      <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#lg-app)" />
       <path d="M10 11h12M10 16h8M10 21h5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
       <circle cx="23" cy="21" r="3.2" fill="var(--spark)" />
     </svg>
@@ -530,10 +537,17 @@ function Composer({
           <p className="mt-3 max-w-[52ch] text-[1.08rem] leading-relaxed text-ink/75">
             Paste what the client sent. You&apos;ll see what they actually asked for, what is vague and what they never said, with questions ready to send back.
           </p>
+          <ul className="mt-5 flex flex-wrap gap-2 text-[13px] font-semibold" aria-label="Every point gets one of four labels">
+            <li className="rounded-full bg-ok-bg px-3 py-1 text-ok">✓ Confirmed</li>
+            <li className="rounded-full bg-warn-bg px-3 py-1 text-warn">? Unclear</li>
+            <li className="rounded-full bg-miss-bg px-3 py-1 text-miss">! Missing</li>
+            <li className="rounded-full bg-scope-bg px-3 py-1 text-scope">+ New scope</li>
+          </ul>
 
-          <div className="mt-7 overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_30px_60px_-40px_rgba(23,25,43,.7)] focus-within:ring-4 focus-within:ring-indigo/15">
+          <div className="mt-7 overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_30px_60px_-40px_rgba(23,25,43,.7)] transition-shadow focus-within:shadow-[0_30px_60px_-30px_rgba(109,74,224,.55)] focus-within:ring-4 focus-within:ring-violet/15">
+            <div className="status-stripe" aria-hidden />
             <div className="flex items-center gap-3 border-b border-ink/10 px-5 py-3">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-indigo text-sm font-bold text-white" aria-hidden>C</span>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[image:var(--grad-brand)] text-sm font-bold text-white" aria-hidden>C</span>
               <div>
                 <label htmlFor="req" className="block font-semibold leading-tight text-ink">Client request</label>
                 <span className="text-xs text-muted">From WhatsApp, email or call notes. English, Hinglish or हिंदी.</span>
@@ -574,11 +588,11 @@ function Composer({
           </div>
 
           <h2 className="mt-10 font-display text-[1.3rem] font-bold">Or open a sample chat</h2>
-          <ul className="mt-3 divide-y divide-ink/10 overflow-hidden rounded-[22px] border border-ink/10 bg-white">
+          <ul className="mt-3 divide-y divide-ink/10 overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_20px_40px_-34px_rgba(23,25,43,.6)]">
             {SAMPLES.map((s) => (
               <li key={s.id}>
-                <button onClick={() => onRun(s.request, s.id)} className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-[var(--sky)]">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl" style={{ background: AVATAR_BG[s.id] ?? "#eef0f7" }} aria-hidden>{s.emoji}</span>
+                <button onClick={() => onRun(s.request, s.id)} className="group flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-[#f6f5ff] active:bg-[#efedff]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl transition-transform duration-200 group-hover:scale-110" style={{ background: AVATAR_BG[s.id] ?? "#eef0f7" }} aria-hidden>{s.emoji}</span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
                       <span className="font-semibold text-ink">{s.title}</span>
@@ -586,7 +600,7 @@ function Composer({
                     </span>
                     <span className="mt-0.5 block truncate text-[14px] text-muted">{s.request}</span>
                   </span>
-                  <span className="hidden shrink-0 text-sm font-semibold text-indigo sm:inline">Open</span>
+                  <span className="hidden shrink-0 rounded-full bg-indigo/10 px-3 py-1 text-sm font-semibold text-indigo transition group-hover:bg-indigo group-hover:text-white sm:inline">Open</span>
                 </button>
               </li>
             ))}
@@ -594,22 +608,22 @@ function Composer({
         </div>
 
         <div className="lg:pt-24">
-          <div className="home rounded-[26px] bg-ink p-6 text-white sm:p-7">
+          <div className="home band rounded-[26px] p-6 text-white shadow-[0_40px_80px_-50px_rgba(43,47,143,.9)] sm:p-7">
             <p className="font-display text-[1.25rem] font-bold">What you&apos;ll get</p>
             <p className="mt-1 text-[14px] text-white/70">This is what BriefReady does to a real-looking message.</p>
             <div className="mt-6 text-ink">
               <MarkedMessage dark />
             </div>
             <ul className="mt-6 space-y-3 text-[14px] text-white/85">
-              <li className="flex gap-3"><Dot c="var(--ok)" /> <span><b className="text-white">Confirmed</b> with the client&apos;s exact words, checked by Quote-Lock</span></li>
-              <li className="flex gap-3"><Dot c="var(--spark)" /> <span><b className="text-white">Unclear</b> words like “jaldi”, “modern”, “15k ke around”</span></li>
+              <li className="flex gap-3"><Dot c="#3ddc84" /> <span><b className="text-white">Confirmed</b> with the client&apos;s exact words, checked by Quote-Lock</span></li>
+              <li className="flex gap-3"><Dot c="var(--mango)" /> <span><b className="text-white">Unclear</b> words like “jaldi”, “modern”, “15k ke around”</span></li>
               <li className="flex gap-3"><Dot c="#ff8a80" /> <span><b className="text-white">Missing</b> decisions like pages, content and hosting</span></li>
             </ul>
           </div>
           <div id="api" className="mt-5 rounded-[22px] border border-ink/10 bg-white p-5">
-            <p className="font-display font-bold">For developers</p>
+            <p className="flex items-center gap-2 font-display font-bold"><span className="rounded-md bg-violet/10 px-1.5 py-0.5 font-mono text-[11px] text-violet">{"{ }"}</span> For developers</p>
             <p className="mt-1 text-[14px] text-ink/70">The same review is available as JSON on a server deploy.</p>
-            <pre className="mt-3 overflow-x-auto rounded-xl bg-ink p-4 text-[12px] leading-5 text-[#e7e8f5]">{`POST /api/review
+            <pre className="mt-3 overflow-x-auto rounded-xl bg-[#14162a] p-4 text-[12px] leading-5 text-[#e7e8f5]">{`POST /api/review
 { "request": "Need a modern website ASAP, budget 20k",
   "reply": "Launch on 20 Dec. Add a blog too." }`}</pre>
           </div>

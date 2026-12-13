@@ -25,6 +25,8 @@ function Photo({ k, w, className = "", eager = false }: { k: PhotoKey; w: number
       src={`https://images.unsplash.com/photo-${p.id}?w=${w}&q=75&auto=format&fit=crop`}
       alt={p.alt}
       loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={eager ? "high" : "auto"}
       className={`object-cover ${className}`}
     />
   );
@@ -131,11 +133,13 @@ function Languages() {
 
 export default function Home() {
   return (
-    <div className="home min-h-screen bg-[var(--sky)] text-ink">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+    <div className="home aurora min-h-screen text-ink">
+      <div className="sticky top-0 z-30 border-b border-transparent bg-[var(--sky)]/70 backdrop-blur-md">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="BriefReady home">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-            <rect x="3" y="3" width="26" height="26" rx="7" fill="var(--indigo)" />
+            <defs><linearGradient id="lg-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b40d6" /><stop offset="1" stopColor="#6d4ae0" /></linearGradient></defs>
+            <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#lg-home)" />
             <path d="M10 11h12M10 16h8M10 21h5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
             <circle cx="23" cy="21" r="3.2" fill="var(--spark)" />
           </svg>
@@ -144,15 +148,16 @@ export default function Home() {
         <nav className="flex items-center gap-6 text-[15px]">
           <a href="#how" className="hidden text-ink/75 hover:text-ink sm:inline">How it works</a>
           <a href="#languages" className="hidden text-ink/75 hover:text-ink sm:inline">Languages</a>
-          <Link href="/app/" className="rounded-full bg-ink px-4 py-2 font-semibold text-white hover:bg-indigo">
+          <Link href="/app/" className="btn-primary !px-4 !py-2 !text-[15px]">
             Open BriefReady
           </Link>
         </nav>
       </header>
+      </div>
 
       <main>
       {/* HERO */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pt-14">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 overflow-x-clip px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pt-14">
         <div>
           <h1 className="font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[4rem]">
             Your client wrote “jaldi”. You need a date.
@@ -161,10 +166,10 @@ export default function Home() {
             Paste any client message. BriefReady marks what they actually asked for, what is vague and what they never said, then writes the questions to send back.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/app/#sample=bakery" className="rounded-full bg-indigo px-6 py-3.5 text-[1.05rem] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(43,47,143,.8)] hover:bg-ink">
+            <Link href="/app/#sample=bakery" className="btn-primary !px-6 !py-3.5 !text-[1.05rem]">
               Try it on a real-looking message
             </Link>
-            <Link href="/app/" className="rounded-full px-5 py-3.5 text-[1.05rem] font-semibold text-ink ring-1 ring-ink/20 hover:ring-ink/50">
+            <Link href="/app/" className="rounded-full bg-white/70 px-5 py-3.5 text-[1.05rem] font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-white hover:ring-violet/50 active:scale-[.97]">
               Paste my own
             </Link>
           </div>
@@ -172,18 +177,43 @@ export default function Home() {
         </div>
 
         <div className="relative">
-          <div className="relative ml-auto w-[88%] overflow-hidden rounded-[28px]">
+          <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-[#6d4ae0]/25 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -left-6 top-40 h-52 w-52 rounded-full bg-[#ffb020]/25 blur-3xl" />
+          <div className="relative ml-auto w-[88%] overflow-hidden rounded-[28px] bg-[#d9dcf0] shadow-[0_40px_80px_-50px_rgba(43,47,143,.9)]">
             <Photo k="freelancer" w={1100} eager className="aspect-[4/3] w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-[#6d4ae0]/15" />
           </div>
+          <ul aria-label="What BriefReady found in this message" className="absolute right-0 top-5 z-10 flex flex-col items-end gap-2 text-[13px] font-semibold sm:right-[-0.75rem]">
+            <li className="float-a rounded-full bg-white/95 px-3 py-1.5 text-ok shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#16a35a] text-[11px] text-white" aria-hidden>✓</span>2 confirmed</li>
+            <li className="float-b rounded-full bg-white/95 px-3 py-1.5 text-warn shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#ffb020] text-[11px] text-ink" aria-hidden>?</span>4 unclear</li>
+            <li className="float-c rounded-full bg-white/95 px-3 py-1.5 text-miss shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#ef5a4c] text-[11px] text-white" aria-hidden>!</span>4 missing</li>
+          </ul>
           <div className="relative -mt-24 mr-[10%] sm:-mt-32">
             <MarkedMessage />
           </div>
         </div>
       </section>
 
+      {/* PROOF STRIP */}
+      <section aria-label="Test results" className="mx-auto -mt-6 max-w-6xl px-5 pb-16 sm:px-8">
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {[
+            ["0", "invented facts in 26 test messages", "#16a35a", "#e8f7ef"],
+            ["147/147", "quotes found word for word", "#3b40d6", "#ecebff"],
+            ["3", "languages: English, Hinglish, हिंदी", "#c27800", "#fff4dc"],
+            ["80", "automated tests before every update", "#6d4ae0", "#f0ebff"],
+          ].map(([n, l, c, bg]) => (
+            <div key={l} className="lift rounded-2xl border border-ink/5 px-5 py-4" style={{ background: bg }}>
+              <dt className="sr-only">{l}</dt>
+              <dd className="font-display text-[1.9rem] font-extrabold leading-none tracking-tight" style={{ color: c }}>{n}</dd>
+              <dd className="mt-1.5 text-[14px] leading-5 text-ink/80">{l}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* WHAT USUALLY HAPPENS (a sequence) */}
-      <section className="bg-ink text-white">
+      <section className="band text-white">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <h2 className="max-w-[22ch] font-display text-[2.2rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2.8rem]">What usually happens after a message like that</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3">
@@ -199,7 +229,7 @@ export default function Home() {
                   <Photo k={k} w={700} className="aspect-[4/3] w-full opacity-90" />
                 </div>
                 <p className="mt-5 font-display text-[1.15rem] font-bold">
-                  <span className="mr-2 text-[var(--spark)]">{n + 1}.</span>
+                  <span className="mr-2 text-[var(--mango)]">{n + 1}.</span>
                   {t}
                 </p>
                 <p className="mt-2 max-w-[38ch] text-white/75">{d}</p>
@@ -224,7 +254,7 @@ export default function Home() {
               ["Paste their reply", "Answers fill the brief. Anything new they ask for is held back as extra work until you accept it."],
             ].map(([t, d], n) => (
               <li key={t} className="flex gap-5">
-                <span className="font-hand text-[2.2rem] leading-none text-indigo">{n + 1}</span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-display text-[1.2rem] font-extrabold text-white shadow-[0_10px_20px_-12px_rgba(23,25,43,.7)]" style={{ background: ["#3b40d6", "#16a35a", "#0b6b5f", "#6d4ae0"][n] }}>{n + 1}</span>
                 <div>
                   <p className="font-display text-[1.2rem] font-bold">{t}</p>
                   <p className="mt-1 max-w-[42ch] text-ink/75">{d}</p>
@@ -234,7 +264,7 @@ export default function Home() {
           </ol>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/screens/review.jpg`} alt="The BriefReady review screen showing a highlighted client message and labelled items" loading="lazy" className="w-full rounded-2xl ring-1 ring-ink/10 shadow-[0_30px_70px_-40px_rgba(20,22,58,.6)]" />
+            <img src={`${BASE}/screens/review.webp`} width={1600} height={937} alt="The BriefReady review screen showing a highlighted client message and labelled items" loading="lazy" decoding="async" className="h-auto w-full rounded-2xl ring-1 ring-ink/10 shadow-[0_30px_70px_-40px_rgba(43,47,143,.7)]" />
             <figcaption className="mt-3 text-sm text-ink/75">The actual review screen, not a mock-up.</figcaption>
           </figure>
         </div>
@@ -251,12 +281,13 @@ export default function Home() {
           </div>
           <dl className="grid content-start gap-7 sm:grid-cols-2">
             {[
-              ["Quote-Lock", "Checks every quote against the message. Words that are not there are rejected, even if you type them yourself."],
-              ["Desi Vague-Radar", "Knows “jaldi”, “sasta”, “PW jaisa” and “लगभग 20 हज़ार” are not answers."],
-              ["Scope Guard", "“Aur ek blog bhi daal dena” is flagged as new work, with a polite reply about time and cost."],
-              ["Checked, not claimed", "0 invented facts across 26 test messages. 80 automated tests run before every update."],
-            ].map(([t, d]) => (
+              ["Quote-Lock", "Checks every quote against the message. Words that are not there are rejected, even if you type them yourself.", "🔒", "#ecebff"],
+              ["Desi Vague-Radar", "Knows “jaldi”, “sasta”, “PW jaisa” and “लगभग 20 हज़ार” are not answers.", "📡", "#fff4dc"],
+              ["Scope Guard", "“Aur ek blog bhi daal dena” is flagged as new work, with a polite reply about time and cost.", "🛡️", "#f0ebff"],
+              ["Checked, not claimed", "0 invented facts across 26 test messages. 80 automated tests run before every update.", "✅", "#e8f7ef"],
+            ].map(([t, d, ic, bg]) => (
               <div key={t}>
+                <span aria-hidden className="mb-3 grid h-11 w-11 place-items-center rounded-2xl text-[1.3rem]" style={{ background: bg }}>{ic}</span>
                 <dt className="font-display text-[1.1rem] font-bold">{t}</dt>
                 <dd className="mt-1.5 text-ink/75">{d}</dd>
               </div>
@@ -302,11 +333,11 @@ export default function Home() {
       {/* CTA */}
       <section className="relative overflow-hidden">
         <Photo k="sweets" w={1600} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-ink/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2b2f8f]/90 via-[#3b2696]/85 to-[#17192b]/90" />
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-white sm:px-8">
           <h2 className="max-w-[20ch] font-display text-[2.4rem] font-extrabold leading-tight tracking-[-0.02em] sm:text-[3.2rem]">Next time, reply with questions, not guesses.</h2>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/app/" className="rounded-full bg-white px-6 py-3.5 text-[1.05rem] font-semibold text-ink hover:bg-[var(--hl)]">
+            <Link href="/app/" className="rounded-full bg-[var(--mango)] px-6 py-3.5 text-[1.05rem] font-semibold text-ink shadow-[0_12px_28px_-12px_rgba(255,176,32,.9)] transition hover:-translate-y-0.5 hover:bg-[#ffc24d] active:scale-[.97]">
               Open BriefReady
             </Link>
             {[
@@ -314,7 +345,7 @@ export default function Home() {
               ["gym", "Gym app, English"],
               ["hindi", "मिठाई की दुकान, हिंदी"],
             ].map(([id, label]) => (
-              <Link key={id} href={`/app/#sample=${id}`} className="rounded-full px-5 py-3.5 font-semibold text-white ring-1 ring-white/40 hover:ring-white">
+              <Link key={id} href={`/app/#sample=${id}`} className="rounded-full bg-white/10 px-5 py-3.5 font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20 hover:ring-white active:scale-[.97]">
                 {label}
               </Link>
             ))}

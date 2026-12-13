@@ -21,6 +21,13 @@
   --pen-amber: #c2410c;
   --pen-green: #15803d;
   --pen-red: #c0262d;
+  --violet: #6d4ae0;
+  --mango: #ffb020;
+  --leaf: #16a35a;
+  --coral: #ef5a4c;
+  --teal: #0b6b5f;
+  --grad-brand: linear-gradient(135deg, #3b40d6 0%, #2b2f8f 45%, #6d4ae0 100%);
+  --grad-status: linear-gradient(90deg, #16a35a 0%, #16a35a 25%, #ffb020 25%, #ffb020 50%, #ef5a4c 50%, #ef5a4c 75%, #6d4ae0 75%);
 }
 
 @theme inline {
@@ -39,9 +46,14 @@
   --color-miss-bg: var(--miss-bg);
   --color-scope: var(--scope);
   --color-scope-bg: var(--scope-bg);
-  --font-sans: "Hind", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --font-display: "Bricolage Grotesque", "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-hand: "Kalam", "Segoe Print", cursive;
+  --color-violet: var(--violet);
+  --color-mango: var(--mango);
+  --color-leaf: var(--leaf);
+  --color-coral: var(--coral);
+  --color-teal: var(--teal);
+  --font-sans: var(--font-hind), "Hind", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: var(--font-bricolage), "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-hand: var(--font-kalam), "Segoe Print", cursive;
 }
 
 body {
@@ -54,22 +66,29 @@ body {
 @utility btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   border-radius: 9999px;
-  background: var(--indigo);
+  background: var(--grad-brand);
+  background-size: 140% 100%;
+  background-position: 0% 0;
   padding: 0.5rem 1.05rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: white;
-  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
-  box-shadow: 0 6px 16px -8px rgba(43, 47, 143, 0.7);
+  transition: transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s, background-position 0.35s, opacity 0.15s;
+  box-shadow: 0 8px 20px -10px rgba(59, 64, 214, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   &:hover {
     transform: translateY(-1px);
+    background-position: 100% 0;
+    box-shadow: 0 14px 28px -12px rgba(109, 74, 224, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
+  &:active { transform: translateY(0) scale(0.97); }
   &:disabled {
     opacity: 0.45;
     transform: none;
     cursor: not-allowed;
+    box-shadow: none;
   }
 }
 
@@ -84,10 +103,13 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink);
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s, transform 0.18s cubic-bezier(.2,.8,.2,1), box-shadow 0.18s;
   &:hover {
-    border-color: color-mix(in srgb, var(--indigo) 40%, transparent);
+    border-color: color-mix(in srgb, var(--indigo) 45%, transparent);
+    background: #f7f7ff;
+    box-shadow: 0 6px 16px -12px rgba(43, 47, 143, 0.6);
   }
+  &:active { transform: scale(0.97); }
 }
 
 :focus-visible {
@@ -110,13 +132,13 @@ body {
 
 /* Home: the marked-up message draws itself once on load */
 .home .mk-stroke path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: mk-draw 0.55s ease-out forwards; animation-delay: var(--d); }
-.home .mk-note { opacity: 0; animation: mk-in 0.35s ease-out forwards; animation-delay: calc(var(--d) + 0.25s); }
-.home .mk-late { opacity: 0; animation: mk-in 0.5s ease-out forwards; animation-delay: var(--d); }
+.home .mk-note { clip-path: inset(0 100% 0 0); animation: mk-in 0.4s ease-out forwards; animation-delay: calc(var(--d) + 0.25s); }
+.home .mk-late { clip-path: inset(0 100% 0 0); animation: mk-in 0.7s ease-out forwards; animation-delay: var(--d); }
 @keyframes mk-draw { to { stroke-dashoffset: 0; } }
-@keyframes mk-in { from { opacity: 0; transform: translateY(4px) rotate(-3deg); } to { opacity: 1; } }
+@keyframes mk-in { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) {
   .home .mk-stroke path { animation: none; stroke-dashoffset: 0; }
-  .home .mk-note, .home .mk-late { animation: none; opacity: 1; }
+  .home .mk-note, .home .mk-late { animation: none; clip-path: none; }
 }
 
 /* Chat wallpaper behind client messages */
@@ -126,3 +148,45 @@ body {
   background-size: 22px 22px, 22px 22px;
   background-position: 0 0, 11px 11px;
 }
+
+/* ---------- colour + motion layer ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* soft coloured light at the top of a page */
+.aurora {
+  background-color: var(--sky);
+  background-image:
+    radial-gradient(42rem 22rem at 8% -6rem, rgba(109, 74, 224, 0.16), transparent 70%),
+    radial-gradient(36rem 20rem at 55% -8rem, rgba(255, 176, 32, 0.16), transparent 70%),
+    radial-gradient(40rem 22rem at 100% -4rem, rgba(22, 163, 90, 0.13), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* dark brand band */
+.band {
+  background-color: #17192b;
+  background-image:
+    radial-gradient(30rem 14rem at 0% 0%, rgba(109, 74, 224, 0.55), transparent 70%),
+    radial-gradient(26rem 12rem at 100% 100%, rgba(59, 64, 214, 0.5), transparent 70%),
+    radial-gradient(18rem 10rem at 62% 0%, rgba(255, 176, 32, 0.18), transparent 70%);
+}
+
+/* the four status colours as a thin stripe */
+.status-stripe { background: var(--grad-status); height: 4px; }
+
+/* panels appear when a tab opens */
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in { animation: panel-in 0.28s cubic-bezier(.2,.8,.2,1) both; }
+  .pop-in { animation: pop-in 0.35s cubic-bezier(.2,.8,.2,1) both; }
+  .float-a { animation: float 6s ease-in-out infinite; }
+  .float-b { animation: float 7s ease-in-out -2s infinite; }
+  .float-c { animation: float 8s ease-in-out -4s infinite; }
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.lift { transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -26px rgba(23, 25, 43, 0.55); }

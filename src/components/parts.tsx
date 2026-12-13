@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Item, Span, Status } from "@/lib/types";
 
 export const STATUS_META: Record<Status, { label: string; icon: string; chip: string; bar: string; mark: string; text: string }> = {
@@ -20,14 +20,39 @@ export function StatusChip({ status, small }: { status: Status; small?: boolean 
   );
 }
 
-export function ScoreRing({ value, size = 64, from }: { value: number; size?: number; from?: number }) {
+function useCountUp(target: number, ms = 800) {
+  const [v, setV] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    const start = from.current;
+    from.current = target;
+    if (start === target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = setTimeout(() => setV(target), 0);
+      return () => clearTimeout(t);
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms);
+      const e = 1 - Math.pow(1 - k, 3);
+      setV(Math.round(start + (target - start) * e));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target, ms]);
+  return v;
+}
+
+export function ScoreRing({ value, size = 64, from, dark = false }: { value: number; size?: number; from?: number; dark?: boolean }) {
   const r = (size - 8) / 2;
   const c = 2 * Math.PI * r;
-  const color = value >= 75 ? "var(--ok)" : value >= 45 ? "var(--spark)" : "var(--miss)";
+  const color = value >= 75 ? (dark ? "#3ddc84" : "var(--ok)") : value >= 45 ? "var(--mango)" : dark ? "#ff7a6e" : "var(--miss)";
+  const shown = useCountUp(value);
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`Brief readiness ${value} out of 100`}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--line)" strokeWidth={7} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={dark ? "rgba(255,255,255,.16)" : "var(--line)"} strokeWidth={7} fill="none" />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -38,12 +63,12 @@ export function ScoreRing({ value, size = 64, from }: { value: number; size?: nu
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - value / 100)}
-          style={{ transition: "stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1), stroke 400ms" }}
+          style={{ transition: "stroke-dashoffset 900ms cubic-bezier(.2,.8,.2,1), stroke 400ms", filter: dark ? `drop-shadow(0 0 6px ${color})` : undefined }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="font-display text-lg font-bold text-ink">{value}</span>
-        {from !== undefined && from !== value && <span className="mt-0.5 text-[10px] text-muted">from {from}</span>}
+        <span className={`font-display text-lg font-bold tabular-nums ${dark ? "text-white" : "text-ink"}`}>{shown}</span>
+        {from !== undefined && from !== value && <span className={`mt-0.5 text-[10px] ${dark ? "text-white/70" : "text-muted"}`}>from {from}</span>}
       </div>
     </div>
   );

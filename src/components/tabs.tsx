@@ -10,6 +10,8 @@ import type { Analysis, FieldId, Item, Lang, ReplyResult, Status } from "@/lib/t
 import { CopyButton, SourceBadge, STATUS_META, StatusChip } from "./parts";
 
 const CARD = "rounded-[18px] border border-ink/10 bg-white shadow-[0_14px_34px_-30px_rgba(23,25,43,.7)]";
+const ACCENT: Record<Status, string> = { confirmed: "#16a35a", unclear: "#ffb020", missing: "#ef5a4c", newscope: "#6d4ae0" };
+const TINT: Record<Status, string> = { confirmed: "#e8f7ef", unclear: "#fff4dc", missing: "#feeceb", newscope: "#f0ebff" };
 
 /* ------------------------------- Review tab ------------------------------- */
 
@@ -43,12 +45,12 @@ export function ReviewTab({
         const m = STATUS_META[g.s];
         return (
           <section key={g.s}>
-            <div className="mb-3 flex items-end justify-between gap-3">
+            <div className="mb-3 flex items-center gap-3 rounded-2xl px-4 py-2.5" style={{ background: `linear-gradient(90deg, ${TINT[g.s]}, transparent 85%)` }}>
               <div>
                 <h3 className="flex items-center gap-2 font-display text-[1.15rem] font-bold">
-                  <span className={`grid h-6 w-6 place-items-center rounded-full text-[12px] font-bold text-white ${m.bar}`} aria-hidden>{m.icon}</span>
+                  <span className="grid h-7 w-7 place-items-center rounded-full text-[13px] font-bold text-white shadow-sm" style={{ background: ACCENT[g.s] }} aria-hidden>{m.icon}</span>
                   {g.title}
-                  <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[12px] font-semibold text-ink/70">{its.length + accepted.length}</span>
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[12px] font-semibold text-ink/75 shadow-sm">{its.length + accepted.length}</span>
                 </h3>
                 <p className="mt-0.5 text-[13px] text-muted">{g.hint}</p>
               </div>
@@ -56,7 +58,8 @@ export function ReviewTab({
             {g.s === "missing" ? (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {its.map((i) => (
-                  <li key={i.id} id={`item-${i.id}`} className={`${CARD} flex gap-3 px-4 py-3.5`}>
+                  <li key={i.id} id={`item-${i.id}`} className={`${CARD} lift relative flex gap-3 overflow-hidden px-4 py-3.5`}>
+                    <span className="absolute inset-y-0 left-0 w-1" style={{ background: ACCENT.missing }} aria-hidden />
                     <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-miss-bg text-[13px] font-bold text-miss" aria-hidden>!</span>
                     <div>
                       <p className="font-semibold text-ink">{i.label}</p>
@@ -103,8 +106,9 @@ function ItemCard({
       onMouseEnter={() => setHover(i.id)}
       onMouseLeave={() => setHover(null)}
       onFocus={() => setHover(i.id)}
-      className={`${CARD} group relative px-5 py-4 transition ${hover ? "!border-indigo/40 ring-4 ring-indigo/10" : ""}`}
+      className={`${CARD} group relative overflow-hidden px-5 py-4 transition duration-200 ${hover ? "-translate-y-0.5 !border-indigo/40 ring-4 ring-indigo/10" : ""}`}
     >
+      <span className="absolute inset-y-0 left-0 w-1 transition-all group-hover:w-1.5" style={{ background: ACCENT[shown] }} aria-hidden />
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${m.chip}`} aria-hidden>{m.icon}</span>
@@ -218,14 +222,14 @@ export function BriefTab({
       </div>
 
       <article className="overflow-hidden rounded-[22px] border border-ink/10 bg-white shadow-[0_30px_60px_-44px_rgba(23,25,43,.8)]">
-        <header className="relative bg-ink px-7 pb-6 pt-6 text-white">
+        <header className="band relative px-7 pb-6 pt-6 text-white">
           <p className="text-[13px] text-white/70">Project brief · Draft</p>
           <h3 className="mt-1 font-display text-[1.6rem] font-bold leading-tight">{title === TBC ? "Untitled project" : title}</h3>
           <p className="mt-2 text-[13px] text-white/75">
             {new Date(a.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · {a.score.confirmed} of {a.score.total} decisions confirmed ·{" "}
             {tbc ? `${tbc} to be confirmed` : "nothing left to confirm"}
           </p>
-          <span className="absolute right-6 top-6 rotate-3 rounded-md border-2 border-[var(--spark)] px-2 py-0.5 font-hand text-[15px] text-[var(--spark)]">only what the client said</span>
+          <span className="absolute right-6 top-6 hidden rotate-3 rounded-md border-2 border-[var(--mango)] px-2 py-0.5 font-hand text-[15px] text-[var(--mango)] sm:inline">only what the client said</span>
         </header>
         <dl className="divide-y divide-ink/5">
           {a.brief.map((b) => {
@@ -265,7 +269,7 @@ export function BriefTab({
         </div>
         {a.checklist.length > 0 && (
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10" aria-hidden>
-            <div className="h-full rounded-full bg-ok transition-all" style={{ width: `${(done / a.checklist.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-gradient-to-r from-[#16a35a] to-[#3ddc84] transition-all duration-500" style={{ width: `${(done / a.checklist.length) * 100}%` }} />
           </div>
         )}
         {a.checklist.length ? (
@@ -420,9 +424,9 @@ export function ReplyTab({
 
       {result && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center gap-6 rounded-[22px] bg-ink px-6 py-5 text-white">
+          <div className="band pop-in flex flex-wrap items-center gap-6 rounded-[22px] px-6 py-5 text-white">
             <div className="font-display text-[2.6rem] font-extrabold leading-none tracking-tight">
-              <span className="text-white/50">{prevScore ?? "–"}</span> <span className="text-white/40">→</span> <span className="text-[#7ee2b0]">{a.score.value}</span>
+              <span className="text-white/50">{prevScore ?? "–"}</span> <span className="text-white/40">→</span> <span className="text-[#3ddc84]">{a.score.value}</span>
             </div>
             <p className="max-w-[44ch] text-[14.5px] text-white/85">
               Brief readiness went up. <b className="text-white">{result.resolved.length}</b> item{result.resolved.length === 1 ? "" : "s"} resolved, <b className="text-white">{result.newScope.length}</b> new-scope request{result.newScope.length === 1 ? "" : "s"} waiting for your decision.
@@ -552,8 +556,8 @@ export function AddItem({
   };
   const input = "mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-indigo/40 focus:ring-4 focus:ring-indigo/10";
   return (
-    <div className="mb-6 overflow-hidden rounded-[22px] border border-indigo/25 bg-white shadow-[0_30px_60px_-44px_rgba(43,47,143,.9)]">
-      <div className="flex items-center justify-between gap-2 bg-indigo/5 px-6 py-3.5">
+    <div className="pop-in mb-6 overflow-hidden rounded-[22px] border border-indigo/25 bg-white shadow-[0_30px_60px_-44px_rgba(43,47,143,.9)]">
+      <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-[#ecebff] to-[#f6f2ff] px-6 py-3.5">
         <h3 className="font-display text-[1.1rem] font-bold text-ink">Add a point the review missed</h3>
         <button className="rounded-full px-3 py-1 text-xs font-semibold text-muted hover:bg-white" onClick={onClose}>Close</button>
       </div>

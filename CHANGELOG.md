@@ -1,6 +1,9 @@
 # Changelog
 
 ## Round 3 – The Finish (13 Dec 2026)
+- Design pass: one colour per label (Confirmed green, Unclear amber, Missing coral, New scope violet) used across the whole site; dark project header with live score ring and breakdown bar; colour-coded tabs; chat-style message panels; brief shown as a document; WhatsApp-style question preview; colourful home page with result chips and a test-results strip.
+- Speed and smoothness: fonts self-hosted through next/font (preloaded, matched fallback, layout shift 0, no Google Fonts request); review screenshot as WebP (140 KB → 66 KB); tabs, panels and the score animate, with reduced-motion respected. Lighthouse (simulated mobile, gzip): home 81 → 87, tool 76 → 85; accessibility, SEO 100.
+- End-to-end check of 23 user actions (labels, remove, add with Quote-Lock, share link, brief edit/undo, checklist, download, copy, Hinglish questions, WhatsApp link, client reply, accept scope, custom message, Hindi sample, resume) with no browser errors.
 - New home page: a client message that gets hand-marked on load (Kalam font), real photos with credits, how it works, languages, who it's for; tool moved to `/app` with sample deep links; axe 0 issues on the home page.
 - Devanagari Hindi: vague words (जल्दी, सस्ता, सुंदर, “अमेज़न जैसी”), deliverables (वेबसाइट, ऐप, लोगो, वीडियो), features (मेनू, ऑनलाइन ऑर्डर, लॉगिन…), dates (20 दिसंबर, 2 महीने में), amounts (15 हज़ार, लाख), “लगभग” as approximate, who-provides (हमारे पास, भेज दूंगा), platform (एंड्रॉइड); Hindi sample.
 - Add your own item by selecting words in the message or reply; Quote-Lock rejects words that are not there.

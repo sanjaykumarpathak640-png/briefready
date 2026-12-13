@@ -171,7 +171,7 @@ Returns `{ analysis, reply? }`. Every Confirmed/Unclear item has `quote`, `span`
 - **External services:** Google Gemini via Netlify AI Gateway (optional), Groq API (optional fallback), GitHub Pages and Netlify hosting.
 - **AI assistance:** parts of the code and documentation were drafted with an AI coding assistant (Claude by Anthropic) and reviewed, tested and edited by the team.
 - **Data:** sample requests and the test set were written by the team; they are not real client messages.
-- **Photos:** home-page photos are free Unsplash photos (Unsplash License) by Kelum Chathuranga, Dollar Gill, Michal Biernat, Sadia Alam, Anh Tran and Vitaly Gariev, credited in the footer. Fonts: Bricolage Grotesque, Hind and Kalam (Google Fonts, SIL OFL).
+- **Photos:** home-page photos are free Unsplash photos (Unsplash License) by Kelum Chathuranga, Dollar Gill, Michal Biernat, Sadia Alam, Anh Tran and Vitaly Gariev, credited in the footer. Fonts: Bricolage Grotesque, Hind and Kalam (SIL OFL), self-hosted from the Fontsource packages so the site makes no request to Google Fonts.
 
 ## Team & contributions
 
