@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { analyzeReply, analyzeRequest, applyReply, compose, MAX_INPUT } from "@/lib/analyze";
 import { TYPE_LABEL } from "@/lib/catalog";
@@ -93,13 +94,6 @@ export default function App() {
     setLang(/[\u0900-\u097F]|\b(?:hai|chahiye|bhi|karna|banana|kya|mera|meri|humare|jaldi)\b/i.test(p.q) ? "hi" : "en");
   };
 
-  // Open a review shared by link (#r=…). The text lives in the link itself; nothing is uploaded.
-  useEffect(() => {
-    const p = readShareHash(window.location.hash);
-    if (!p) return;
-    const t = setTimeout(() => loadShared(p), 0);
-    return () => clearTimeout(t);
-  }, []);
 
   const run = useCallback(
     async (text: string, type: ProjectType | "auto", sid: string | null) => {
@@ -146,6 +140,23 @@ export default function App() {
     },
     [],
   );
+
+  // Open a review shared by link (#r=…). The text lives in the link itself; nothing is uploaded.
+  useEffect(() => {
+    const sample = window.location.hash.match(/sample=([a-z]+)/)?.[1];
+    const sp = sample ? SAMPLES.find((x) => x.id === sample) : undefined;
+    if (sp) {
+      const t = setTimeout(() => {
+        setInput(sp.request);
+        run(sp.request, "auto", sp.id);
+      }, 0);
+      return () => clearTimeout(t);
+    }
+    const p = readShareHash(window.location.hash);
+    if (!p) return;
+    const t = setTimeout(() => loadShared(p), 0);
+    return () => clearTimeout(t);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const update = (fn: (items: Item[]) => Item[]) => setA((cur) => (cur ? compose({ ...cur, items: fn(cur.items) }) : cur));
   const onRelabel = (id: string, s: Status) =>
@@ -425,13 +436,14 @@ function Header({ onHome }: { onHome: () => void }) {
   return (
     <header className="border-b border-line bg-paper print:hidden">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <button onClick={onHome} className="flex items-center gap-2" aria-label="BriefReady home">
+        <button onClick={onHome} className="flex items-center gap-2" aria-label="Start a new review">
           <Logo />
           <span className="font-display text-xl font-bold tracking-tight text-ink">
             Brief<span className="text-spark-ink">Ready</span>
           </span>
         </button>
         <nav className="flex items-center gap-4 text-sm text-muted">
+          <Link href="/" className="hover:text-ink">Home</Link>
           <a href="#how" className="hidden hover:text-ink sm:inline">How it works</a>
           <a href="#api" className="hidden hover:text-ink sm:inline">API</a>
           <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-ink">No quote, no claim.</span>

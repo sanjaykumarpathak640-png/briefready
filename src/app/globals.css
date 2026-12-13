@@ -16,6 +16,11 @@
   --miss-bg: #fde6e4;
   --scope: #5b3cc4;
   --scope-bg: #ebe5ff;
+  --sky: #f2f4fb;
+  --hl: #ffe27a;
+  --pen-amber: #c2410c;
+  --pen-green: #15803d;
+  --pen-red: #c0262d;
 }
 
 @theme inline {
@@ -34,8 +39,9 @@
   --color-miss-bg: var(--miss-bg);
   --color-scope: var(--scope);
   --color-scope-bg: var(--scope-bg);
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Inter Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Hind", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
 }
 
 body {
@@ -100,4 +106,15 @@ body {
   body.print-brief #brief-print * { visibility: visible; }
   body.print-brief #brief-print { position: absolute; left: 0; top: 0; width: 100%; }
   body.print-brief #brief-print .print\:hidden { display: none; }
+}
+
+/* Home: the marked-up message draws itself once on load */
+.home .mk-stroke path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: mk-draw 0.55s ease-out forwards; animation-delay: var(--d); }
+.home .mk-note { opacity: 0; animation: mk-in 0.35s ease-out forwards; animation-delay: calc(var(--d) + 0.25s); }
+.home .mk-late { opacity: 0; animation: mk-in 0.5s ease-out forwards; animation-delay: var(--d); }
+@keyframes mk-draw { to { stroke-dashoffset: 0; } }
+@keyframes mk-in { from { opacity: 0; transform: translateY(4px) rotate(-3deg); } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .home .mk-stroke path { animation: none; stroke-dashoffset: 0; }
+  .home .mk-note, .home .mk-late { animation: none; opacity: 1; }
 }
