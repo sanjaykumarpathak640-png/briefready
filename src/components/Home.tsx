@@ -54,7 +54,7 @@ function Mark({ children, note, tone, step, shape = "line", below = false }: { c
   );
 }
 
-export function MarkedMessage({ dark = false }: { dark?: boolean }) {
+export function MarkedMessage({ dark = false, caption = true }: { dark?: boolean; caption?: boolean }) {
   return (
     <figure className="relative">
       <div className="chat relative max-w-[31rem] rounded-[22px] rounded-bl-[6px] bg-white px-6 pb-4 pt-8 text-[1.18rem] leading-[3.1] text-ink shadow-[0_24px_60px_-28px_rgba(20,22,58,.55)] sm:text-[1.3rem]">
@@ -65,9 +65,9 @@ export function MarkedMessage({ dark = false }: { dark?: boolean }) {
         </p>
         <span className="mt-1 block text-right text-xs text-[#667085]">10:42 pm ✓✓</span>
       </div>
-      <figcaption className={`mk mk-late mt-4 -rotate-1 font-hand text-[1.35rem] leading-snug ${dark ? "text-[#ffb4ab]" : "text-[var(--pen-red)]"}`} style={{ ["--d" as string]: "3.6s" }}>
+      {caption && <figcaption className={`mk mk-late mt-4 -rotate-1 font-hand text-[1.35rem] leading-snug ${dark ? "text-[#ffb4ab]" : "text-[var(--pen-red)]"}`} style={{ ["--d" as string]: "3.6s" }}>
         Pages? Photos kaun dega? Hosting? Kuch nahi bataya.
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }
@@ -134,21 +134,21 @@ function Languages() {
 export default function Home() {
   return (
     <div className="home aurora min-h-screen text-ink">
-      <div className="sticky top-0 z-30 border-b border-transparent bg-[var(--sky)]/70 backdrop-blur-md">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <div className="sticky top-0 z-30 border-b border-white/10 bg-[#0f1124]/75 text-white backdrop-blur-md">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="BriefReady home">
           <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-            <defs><linearGradient id="lg-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b40d6" /><stop offset="1" stopColor="#6d4ae0" /></linearGradient></defs>
+            <defs><linearGradient id="lg-home" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5b60ff" /><stop offset="1" stopColor="#8a6bff" /></linearGradient></defs>
             <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#lg-home)" />
             <path d="M10 11h12M10 16h8M10 21h5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
-            <circle cx="23" cy="21" r="3.2" fill="var(--spark)" />
+            <circle cx="23" cy="21" r="3.2" fill="var(--mango)" />
           </svg>
           <span className="font-display text-[1.35rem] font-bold tracking-tight">BriefReady</span>
         </Link>
         <nav className="flex items-center gap-6 text-[15px]">
-          <a href="#how" className="hidden text-ink/75 hover:text-ink sm:inline">How it works</a>
-          <a href="#languages" className="hidden text-ink/75 hover:text-ink sm:inline">Languages</a>
-          <Link href="/app/" className="btn-primary !px-4 !py-2 !text-[15px]">
+          <a href="#how" className="hidden text-white/75 transition hover:text-white sm:inline">How it works</a>
+          <a href="#languages" className="hidden text-white/75 transition hover:text-white sm:inline">Languages</a>
+          <Link href="/app/" className="rounded-full bg-white px-4 py-2 font-semibold text-ink transition hover:bg-[var(--mango)] active:scale-[.97]">
             Open BriefReady
           </Link>
         </nav>
@@ -157,45 +157,104 @@ export default function Home() {
 
       <main>
       {/* HERO */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 overflow-x-clip px-5 pb-20 pt-8 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:pt-14">
-        <div>
-          <h1 className="font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-[4rem]">
-            Your client wrote “jaldi”. You need a date.
-          </h1>
-          <p className="mt-6 max-w-[34ch] text-[1.2rem] leading-relaxed text-ink/80">
-            Paste any client message. BriefReady marks what they actually asked for, what is vague and what they never said, then writes the questions to send back.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/app/#sample=bakery" className="btn-primary !px-6 !py-3.5 !text-[1.05rem]">
-              Try it on a real-looking message
-            </Link>
-            <Link href="/app/" className="rounded-full bg-white/70 px-5 py-3.5 text-[1.05rem] font-semibold text-ink ring-1 ring-ink/15 transition hover:bg-white hover:ring-violet/50 active:scale-[.97]">
-              Paste my own
-            </Link>
+      <section className="hero-dark relative -mt-[66px] overflow-hidden pt-[66px] text-white">
+        <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-10 sm:px-8 lg:grid-cols-[1.02fr_1fr] lg:pb-16 lg:pt-14">
+          <div className="hero-copy">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13.5px] text-white/85 backdrop-blur">
+              <span className="relative flex h-2 w-2" aria-hidden><span className="absolute inset-0 animate-ping rounded-full bg-[#3ddc84] opacity-70 motion-reduce:hidden" /><span className="relative h-2 w-2 rounded-full bg-[#3ddc84]" /></span>
+              For freelancers who get project briefs on WhatsApp
+            </p>
+            <h1 className="mt-6 font-display text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.035em] sm:text-[4.2rem] lg:text-[4.6rem]">
+              Your client wrote <span className="hl-swipe relative whitespace-nowrap px-[0.06em] text-ink">“jaldi”</span>. You need a date.
+            </h1>
+            <p className="mt-7 max-w-[36ch] text-[1.2rem] leading-relaxed text-white/75">
+              Paste any client message. BriefReady marks what they actually asked for, what is vague and what they never said, then writes the questions to send back.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/app/#sample=bakery" className="group inline-flex items-center gap-2 rounded-full bg-[var(--mango)] px-6 py-3.5 text-[1.05rem] font-semibold text-ink shadow-[0_16px_40px_-14px_rgba(255,176,32,.85)] transition hover:-translate-y-0.5 hover:bg-[#ffc24d] active:scale-[.97]">
+                Try it on a real-looking message
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden className="transition-transform group-hover:translate-x-1"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Link>
+              <Link href="/app/" className="rounded-full bg-white/10 px-5 py-3.5 text-[1.05rem] font-semibold text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-white/20 hover:ring-white/60 active:scale-[.97]">
+                Paste my own
+              </Link>
+            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-white/75">
+              <li className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#3ddc84]/20 text-[11px] text-[#3ddc84]" aria-hidden>✓</span>Free, no sign-up</li>
+              <li className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--mango)]/20 text-[11px] text-[var(--mango)]" aria-hidden>अ</span>English, Hinglish, हिंदी</li>
+              <li className="flex items-center gap-2"><span className="grid h-5 w-5 place-items-center rounded-full bg-[#a993ff]/20 text-[11px] text-[#c6b8ff]" aria-hidden>🔒</span>Every claim has a quote</li>
+            </ul>
           </div>
-          <p className="mt-6 text-sm text-ink/75">Free, no sign-up. Works in English, Hinglish and हिंदी.</p>
+
+          {/* the transformation: message in, review out */}
+          <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none">
+            <div className="relative ml-auto w-[78%] rotate-[3deg] overflow-hidden rounded-[26px] bg-[#2a2d52] ring-1 ring-white/10 shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)]">
+              <Photo k="freelancer" w={900} eager className="aspect-[4/3.2] w-full opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#0f1124]/85 via-[#0f1124]/20 to-[#6d4ae0]/20" />
+            </div>
+            <div className="relative -mt-[38%] mr-[12%]">
+              <MarkedMessage dark caption={false} />
+            </div>
+            <div className="result-in relative z-10 -mt-14 ml-auto w-[86%] max-w-[23rem] rounded-[22px] border border-white/15 bg-[#161937]/85 p-4 shadow-[0_30px_70px_-30px_rgba(0,0,0,.9)] backdrop-blur-xl sm:-mt-16">
+              <div className="flex items-center gap-3">
+                <div className="relative h-12 w-12 shrink-0" role="img" aria-label="Brief readiness 11 out of 100">
+                  <svg viewBox="0 0 48 48" className="h-12 w-12 -rotate-90" aria-hidden>
+                    <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,.15)" strokeWidth="5" fill="none" />
+                    <circle className="ring-fill" cx="24" cy="24" r="20" stroke="#ff7a6e" strokeWidth="5" fill="none" strokeLinecap="round" strokeDasharray="125.7" strokeDashoffset="111.9" />
+                  </svg>
+                  <span className="absolute inset-0 grid place-items-center font-display text-[15px] font-bold">11</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-[15px] font-bold leading-tight">BriefReady review</p>
+                  <div className="mt-1.5 flex h-1.5 gap-0.5 overflow-hidden rounded-full" aria-hidden>
+                    <span className="w-[20%] rounded-l-full bg-[#3ddc84]" /><span className="w-[40%] bg-[var(--mango)]" /><span className="w-[40%] rounded-r-full bg-[#ff7a6e]" />
+                  </div>
+                  <p className="mt-1 text-[12px] text-white/70">2 confirmed, 4 unclear, 4 missing</p>
+                </div>
+              </div>
+              <ul className="mt-3.5 space-y-1.5 text-[13.5px]">
+                <li className="flex items-center gap-2 rounded-xl bg-white/[.06] px-3 py-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#16a35a] text-[11px] font-bold" aria-hidden>✓</span><span className="truncate">Menu section <span className="text-white/60">“menu dikhana hai”</span></span></li>
+                <li className="flex items-center gap-2 rounded-xl bg-white/[.06] px-3 py-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--mango)] text-[11px] font-bold text-ink" aria-hidden>?</span><span className="truncate">Deadline “jaldi” <span className="text-white/60">ask: kab tak chahiye?</span></span></li>
+                <li className="flex items-center gap-2 rounded-xl bg-white/[.06] px-3 py-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ef5a4c] text-[11px] font-bold" aria-hidden>!</span><span className="truncate">Pages / screens <span className="text-white/60">never mentioned</span></span></li>
+              </ul>
+              <p className="mt-3 flex items-center justify-between rounded-xl bg-[#0b6b5f] px-3 py-2 text-[13px] font-semibold">
+                <span>8 questions ready for WhatsApp</span><span aria-hidden>✓✓</span>
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="relative">
-          <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-[#6d4ae0]/25 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -left-6 top-40 h-52 w-52 rounded-full bg-[#ffb020]/25 blur-3xl" />
-          <div className="relative ml-auto w-[88%] overflow-hidden rounded-[28px] bg-[#d9dcf0] shadow-[0_40px_80px_-50px_rgba(43,47,143,.9)]">
-            <Photo k="freelancer" w={1100} eager className="aspect-[4/3] w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-[#6d4ae0]/15" />
-          </div>
-          <ul aria-label="What BriefReady found in this message" className="absolute right-0 top-5 z-10 flex flex-col items-end gap-2 text-[13px] font-semibold sm:right-[-0.75rem]">
-            <li className="float-a rounded-full bg-white/95 px-3 py-1.5 text-ok shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#16a35a] text-[11px] text-white" aria-hidden>✓</span>2 confirmed</li>
-            <li className="float-b rounded-full bg-white/95 px-3 py-1.5 text-warn shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#ffb020] text-[11px] text-ink" aria-hidden>?</span>4 unclear</li>
-            <li className="float-c rounded-full bg-white/95 px-3 py-1.5 text-miss shadow-[0_10px_24px_-12px_rgba(23,25,43,.6)]"><span className="mr-1 inline-grid h-5 w-5 place-items-center rounded-full bg-[#ef5a4c] text-[11px] text-white" aria-hidden>!</span>4 missing</li>
-          </ul>
-          <div className="relative -mt-24 mr-[10%] sm:-mt-32">
-            <MarkedMessage />
+        {/* vague words the tool catches */}
+        <div className="relative border-t border-white/10 bg-white/[.03] py-4" aria-label="Vague words BriefReady asks about">
+          <div className="marquee flex w-max gap-3">
+            {[0, 1].map((dup) => (
+              <ul key={dup} aria-hidden={dup === 1} className="flex gap-3">
+                {[
+                  ["jaldi", "kab tak?"],
+                  ["sasta", "kitna budget?"],
+                  ["modern", "kaisa dikhe?"],
+                  ["PW jaisa", "kaunse features?"],
+                  ["लगभग 20 हज़ार", "fixed hai?"],
+                  ["ASAP", "which date?"],
+                  ["user-friendly", "for whom?"],
+                  ["Amazon jaisa", "exactly kya?"],
+                  ["सुंदर", "कैसा?"],
+                  ["budget ke around", "upper limit?"],
+                ].map(([w, q]) => (
+                  <li key={w} className="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[.05] py-1.5 pl-1.5 pr-4 text-[14px]">
+                    <span className="rounded-full bg-[var(--mango)] px-2.5 py-0.5 font-semibold text-ink">“{w}”</span>
+                    <span className="font-hand text-[1.05rem] text-white/85">{q}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </div>
       </section>
 
       {/* PROOF STRIP */}
-      <section aria-label="Test results" className="mx-auto -mt-6 max-w-6xl px-5 pb-16 sm:px-8">
+      <section aria-label="Test results" className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8">
         <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {[
             ["0", "invented facts in 26 test messages", "#16a35a", "#e8f7ef"],

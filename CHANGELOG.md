@@ -1,6 +1,7 @@
 # Changelog
 
 ## Round 3 – The Finish (13 Dec 2026)
+- New dark hero on the home page: the client message gets hand-marked, then the BriefReady result card slides in (real engine output for that message: score 11, 2 confirmed, 4 unclear, 4 missing, 8 questions); highlighter on “jaldi”; a moving strip of vague words with the question each one needs (pauses on hover, still for reduced motion).
 - Design pass: one colour per label (Confirmed green, Unclear amber, Missing coral, New scope violet) used across the whole site; dark project header with live score ring and breakdown bar; colour-coded tabs; chat-style message panels; brief shown as a document; WhatsApp-style question preview; colourful home page with result chips and a test-results strip.
 - Speed and smoothness: fonts self-hosted through next/font (preloaded, matched fallback, layout shift 0, no Google Fonts request); review screenshot as WebP (140 KB → 66 KB); tabs, panels and the score animate, with reduced-motion respected. Lighthouse (simulated mobile, gzip): home 81 → 87, tool 76 → 85; accessibility, SEO 100.
 - End-to-end check of 23 user actions (labels, remove, add with Quote-Lock, share link, brief edit/undo, checklist, download, copy, Hinglish questions, WhatsApp link, client reply, accept scope, custom message, Hindi sample, resume) with no browser errors.

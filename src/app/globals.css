@@ -190,3 +190,54 @@ body {
 
 .lift { transition: transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.2s; }
 .lift:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -26px rgba(23, 25, 43, 0.55); }
+
+/* ---------- home hero ---------- */
+.hero-dark {
+  background-color: #0f1124;
+  background-image:
+    radial-gradient(44rem 30rem at 8% 0%, rgba(91, 96, 255, 0.38), transparent 65%),
+    radial-gradient(34rem 26rem at 92% 18%, rgba(138, 107, 255, 0.34), transparent 65%),
+    radial-gradient(30rem 22rem at 70% 100%, rgba(255, 176, 32, 0.2), transparent 70%),
+    radial-gradient(26rem 20rem at 0% 100%, rgba(22, 163, 90, 0.2), transparent 70%);
+}
+.hero-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+/* highlighter swipe behind “jaldi” */
+.hl-swipe { z-index: 0; }
+.hl-swipe::before {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  top: 0.1em;
+  bottom: 0.02em;
+  z-index: -1;
+  border-radius: 0.14em;
+  background: var(--mango);
+  box-shadow: 0 10px 30px -8px rgba(255, 176, 32, 0.6);
+  transform: rotate(-2deg) scaleX(1);
+  transform-origin: left;
+}
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hl-swipe::before { animation: hl-swipe 0.7s cubic-bezier(.2,.8,.2,1) 0.35s both; }
+  .hl-swipe { animation: hl-text 0.35s ease-out 0.6s both; }
+  /* headline and paragraph paint at once (they are the first thing read); the rest follows */
+  .hero-copy > :is(:nth-child(1), :nth-child(4), :nth-child(5)) { animation: panel-in 0.6s cubic-bezier(.2,.8,.2,1) both; }
+  .hero-copy > *:nth-child(4) { animation-delay: 0.15s; }
+  .hero-copy > *:nth-child(5) { animation-delay: 0.3s; }
+  .result-in { animation: result-in 0.7s cubic-bezier(.2,.8,.2,1) 3.4s both; }
+  .result-in .ring-fill { animation: ring-fill 1s cubic-bezier(.2,.8,.2,1) 3.8s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+@keyframes hl-swipe { from { transform: rotate(-2deg) scaleX(0); } }
+@keyframes hl-text { from { color: #fff; } }
+@keyframes result-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+@keyframes ring-fill { from { stroke-dashoffset: 125.7; } }
