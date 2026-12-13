@@ -58,7 +58,7 @@ function MarkedMessage() {
       <div className="chat relative max-w-[31rem] rounded-[22px] rounded-bl-[6px] bg-white px-6 pb-4 pt-8 text-[1.18rem] leading-[3.1] text-ink shadow-[0_24px_60px_-28px_rgba(20,22,58,.55)] sm:text-[1.3rem]">
         <p>
           Hi bhai, meri bakery ke liye ek <Mark note="kaisa modern?" tone="amber" step={0} shape="ring">modern</Mark> website banani hai{" "}
-          <Mark note="kab tak? date?" tone="amber" step={1} below>jaldi</Mark>. <Mark note="payment kahan?" tone="amber" step={2}>Online order</Mark> bhi lena hai aur{" "}
+          <Mark note="kab tak? date?" tone="amber" step={1}>jaldi</Mark>. <Mark note="payment kahan?" tone="amber" step={2} below>Online order</Mark> bhi lena hai aur{" "}
           <Mark note="pakka ✓" tone="green" step={3} below>menu</Mark> dikhana hai. Budget <Mark note="fixed hai?" tone="amber" step={4} below>15k ke around</Mark> hai.
         </p>
         <span className="mt-1 block text-right text-xs text-[#667085]">10:42 pm ✓✓</span>
