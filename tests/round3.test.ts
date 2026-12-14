@@ -82,3 +82,22 @@ describe("Share link", () => {
     expect(readShareHash("#nothing")).toBeNull();
   });
 });
+
+describe("repeated words", () => {
+  it("counts a vague word said twice as one point", () => {
+    const a = analyzeRequest("We need a website for our gym. Need the site jaldi, jaldi please.");
+    expect(a.items.filter((i) => i.label === 'Deadline: "jaldi"')).toHaveLength(1);
+  });
+  it("keeps a long repeated message to one item per point", () => {
+    const one = "Hi bhai, meri bakery ke liye ek modern website banani hai jaldi. Online order bhi lena hai aur menu dikhana hai. Budget 15k ke around hai. ";
+    const a = analyzeRequest(one.repeat(30));
+    const b = analyzeRequest(one);
+    expect(a.items.map((i) => i.label)).toEqual(b.items.map((i) => i.label));
+  });
+  it("hero card numbers match the engine", () => {
+    const a = analyzeRequest("Hi bhai, meri bakery ke liye ek modern website banani hai jaldi. Online order bhi lena hai aur menu dikhana hai. Budget 15k ke around hai.");
+    const n = (s: string) => a.items.filter((i) => i.status === s).length;
+    expect([a.score.value, n("confirmed"), n("unclear"), n("missing")]).toEqual([11, 2, 4, 4]);
+    expect(a.questions.filter((q) => q.include)).toHaveLength(7);
+  });
+});

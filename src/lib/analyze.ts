@@ -32,7 +32,7 @@ export function analyzeRequest(request: string, chosen: ProjectType | "auto" = "
   const text = request.slice(0, MAX_INPUT);
   const detectedType = detectType(text);
   const projectType = chosen === "auto" ? detectedType : chosen;
-  const items = extract(text, projectType, "request");
+  const items = dedupe(extract(text, projectType, "request"));
   return compose({
     request: text,
     projectType,
@@ -40,6 +40,18 @@ export function analyzeRequest(request: string, chosen: ProjectType | "auto" = "
     items,
     ai: { used: false, added: 0, downgraded: 0 },
     createdAt: new Date().toISOString(),
+  });
+}
+
+/** The same point said twice ("jaldi … jaldi please") is one point: keep the first quote. */
+export function dedupe(items: Item[]): Item[] {
+  const seen = new Set<string>();
+  return items.filter((i) => {
+    if (i.source !== "rule" || (i.status !== "confirmed" && i.status !== "unclear")) return true;
+    const k = `${i.status}|${i.field}|${i.featureId ?? ""}|${i.label.toLowerCase()}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
   });
 }
 
@@ -220,7 +232,7 @@ export function buildQuestions(items: Item[]): Question[] {
 export function analyzeReply(prev: Analysis, reply: string): ReplyResult {
   const text = reply.slice(0, MAX_INPUT);
   const type = prev.projectType;
-  const found = extract(text, type, "reply");
+  const found = dedupe(extract(text, type, "reply"));
   const resolved: Item[] = [];
   const newScope: Item[] = [];
   const prevFeatureIds = new Set(prev.items.filter((i) => i.featureId).map((i) => i.featureId!));

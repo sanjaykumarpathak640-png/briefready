@@ -226,7 +226,7 @@ export function BriefTab({
           <p className="text-[13px] text-white/70">Project brief · Draft</p>
           <h3 className="mt-1 font-display text-[1.6rem] font-bold leading-tight">{title === TBC ? "Untitled project" : title}</h3>
           <p className="mt-2 text-[13px] text-white/75">
-            {new Date(a.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · {a.score.confirmed} of {a.score.total} decisions confirmed ·{" "}
+            {new Date(a.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · {a.score.confirmed} of {a.score.total} key decisions settled ·{" "}
             {tbc ? `${tbc} to be confirmed` : "nothing left to confirm"}
           </p>
           <span className="absolute right-6 top-6 hidden rotate-3 rounded-md border-2 border-[var(--mango)] px-2 py-0.5 font-hand text-[15px] text-[var(--mango)] sm:inline">only what the client said</span>
@@ -356,7 +356,7 @@ export function QuestionsTab({
           </div>
           <div className="chat-wall max-h-[26rem] overflow-y-auto px-4 py-4" tabIndex={0} role="region" aria-label="Message preview">
             <div className="ml-auto max-w-[92%] rounded-2xl rounded-tr-md bg-[#d9fdd3] px-4 py-3 text-[14px] leading-6 text-ink shadow-[0_1px_1px_rgba(23,25,43,.12)]">
-              <pre className="whitespace-pre-wrap font-sans">{msg()}</pre>
+              <pre className="wrap-any whitespace-pre-wrap font-sans">{msg()}</pre>
               <span className="mt-1 block text-right text-[11px] text-ink/60">now ✓</span>
             </div>
           </div>
@@ -488,7 +488,7 @@ export function ReplyTab({
               <CopyButton text={() => result.suggestedReply[lang]} label="Copy" className="!rounded-full" />
             </div>
             <div className="chat-wall px-5 py-4">
-              <p className="ml-auto max-w-[92%] rounded-2xl rounded-tr-md bg-[#d9fdd3] px-4 py-3 text-[14.5px] leading-6 text-ink shadow-[0_1px_1px_rgba(23,25,43,.12)]">{result.suggestedReply[lang]}</p>
+              <p className="wrap-any ml-auto max-w-[92%] rounded-2xl rounded-tr-md bg-[#d9fdd3] px-4 py-3 text-[14.5px] leading-6 text-ink shadow-[0_1px_1px_rgba(23,25,43,.12)]">{result.suggestedReply[lang]}</p>
             </div>
           </div>
 

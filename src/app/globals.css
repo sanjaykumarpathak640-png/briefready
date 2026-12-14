@@ -241,3 +241,9 @@ body {
 @keyframes hl-text { from { color: #fff; } }
 @keyframes result-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
 @keyframes ring-fill { from { stroke-dashoffset: 125.7; } }
+
+/* long words, links and IDs in client messages wrap instead of spilling out */
+blockquote,
+.wrap-any {
+  overflow-wrap: anywhere;
+}

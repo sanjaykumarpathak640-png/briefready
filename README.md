@@ -118,7 +118,7 @@ See `docs/user-testing.md` (tasks, Google Form questions) and record real result
 npm install
 cp .env.example .env.local   # optional: add GEMINI_API_KEY (Google AI Studio) and/or GROQ_API_KEY
 npm run dev                  # http://localhost:3000
-npm test                     # 80 tests (Quote-Lock, no-invention, Vague-Radar incl. Hindi, Reply Loop, share link, safety)
+npm test                     # 83 tests (Quote-Lock, no-invention, Vague-Radar incl. Hindi, Reply Loop, share link, repeated words, safety)
 ```
 
 Without any key the app runs in **Rule engine mode** and every feature still works.

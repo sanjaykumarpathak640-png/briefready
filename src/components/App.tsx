@@ -252,8 +252,8 @@ export default function App() {
               <div className="flex items-center gap-4">
                 <ScoreRing value={a.score.value} from={prevScore ?? undefined} size={66} dark />
                 <div className="w-52 max-w-[calc(100vw-8rem)]">
-                  <p className="text-[13px] text-white/85">
-                    <b className="text-white">{a.score.confirmed}</b> of {a.score.total} key decisions confirmed
+                  <p className="text-[13px] text-white/85" title="A decision (like Features or Deadline) is settled only when everything the client said about it is clear. One unclear point keeps it open.">
+                    <b className="text-white">{a.score.confirmed}</b> of {a.score.total} key decisions settled
                   </p>
                   <Breakdown c={counts} dark />
                 </div>
@@ -317,7 +317,7 @@ export default function App() {
                     </div>
                   </div>
                   <div className="chat-wall space-y-4 px-4 py-5 sm:px-5">
-                    <div className="relative max-w-[94%] rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(23,25,43,.12)]" onMouseUp={onSelectText("request")}>
+                    <div className="wrap-any relative max-w-[94%] rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(23,25,43,.12)]" onMouseUp={onSelectText("request")}>
                       <Highlighted text={a.request} items={a.items} from="request" hoverId={hoverId} onPick={pick} />
                     </div>
                     {replyResult && (
@@ -326,7 +326,7 @@ export default function App() {
                       </div>
                     )}
                     {replyText && (
-                      <div className="relative max-w-[94%] rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(23,25,43,.12)]" onMouseUp={onSelectText("reply")}>
+                      <div className="wrap-any relative max-w-[94%] rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(23,25,43,.12)]" onMouseUp={onSelectText("reply")}>
                         <p className="mb-1 text-xs font-semibold text-scope">Client reply</p>
                         <Highlighted text={replyText} items={a.items} from="reply" hoverId={hoverId} onPick={pick} />
                       </div>

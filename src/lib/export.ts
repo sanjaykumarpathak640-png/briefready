@@ -33,7 +33,7 @@ export function briefMarkdown(a: Analysis, edits: BriefEdits, qEdits: QuestionEd
   const title = briefValue(a, "project", edits);
   out.push(`# Project brief: ${title === TBC ? "Draft" : title}`, "");
   out.push(`_Draft made with BriefReady on ${new Date(a.createdAt).toLocaleDateString("en-IN")}. Only details the client actually stated are filled in; everything else is marked "${TBC}"._`, "");
-  out.push(`**Brief readiness:** ${a.score.value}/100 (${a.score.confirmed} of ${a.score.total} key decisions confirmed)`, "");
+  out.push(`**Brief readiness:** ${a.score.value}/100 (${a.score.confirmed} of ${a.score.total} key decisions settled)`, "");
   out.push("## Brief", "", "| Field | Value |", "|---|---|");
   for (const b of a.brief) out.push(`| ${b.label} | ${briefValue(a, b.field, edits).replace(/\|/g, "/")}${b.note ? ` (${b.note.replace(/\|/g, "/")})` : ""} |`);
   if (a.checklist.length) {

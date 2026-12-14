@@ -104,13 +104,13 @@ function Languages() {
             role="tab"
             aria-selected={i === k}
             onClick={() => setI(k)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${i === k ? "bg-ink text-white" : "bg-white text-ink ring-1 ring-ink/15 hover:ring-ink/40"}`}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition active:scale-[.97] ${i === k ? "bg-[image:var(--grad-brand)] text-white shadow-[0_8px_20px_-10px_rgba(59,64,214,.9)]" : "bg-[var(--sky)] text-ink ring-1 ring-ink/10 hover:ring-violet/40"}`}
           >
             {l.key}
           </button>
         ))}
       </div>
-      <p className="mt-6 max-w-2xl text-[1.6rem] leading-[1.9] text-ink sm:text-[1.9rem]" lang={i === 2 ? "hi" : "en"}>
+      <p key={i} className="panel-in chat-wall mt-6 max-w-3xl rounded-[22px] rounded-bl-[6px] bg-[#f7f8fc] px-5 py-4 text-[1.5rem] leading-[1.9] text-ink ring-1 ring-ink/5 sm:text-[1.8rem]" lang={i === 2 ? "hi" : "en"}>
         {L.text.map(([t, kind], k) =>
           kind === "w" ? (
             <mark key={k} className="rounded-[4px] bg-[var(--hl)] px-1 text-ink">{t}</mark>
@@ -133,7 +133,7 @@ function Languages() {
 
 export default function Home() {
   return (
-    <div className="home aurora min-h-screen text-ink">
+    <div className="home aurora min-h-screen overflow-x-clip text-ink">
       <div className="sticky top-0 z-30 border-b border-white/10 bg-[#0f1124]/75 text-white backdrop-blur-md">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="BriefReady home">
@@ -219,7 +219,7 @@ export default function Home() {
                 <li className="flex items-center gap-2 rounded-xl bg-white/[.06] px-3 py-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ef5a4c] text-[11px] font-bold" aria-hidden>!</span><span className="truncate">Pages / screens <span className="text-white/60">never mentioned</span></span></li>
               </ul>
               <p className="mt-3 flex items-center justify-between rounded-xl bg-[#0b6b5f] px-3 py-2 text-[13px] font-semibold">
-                <span>8 questions ready for WhatsApp</span><span aria-hidden>✓✓</span>
+                <span>7 questions ready to send</span><span aria-hidden>✓✓</span>
               </p>
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function Home() {
             ["0", "invented facts in 26 test messages", "#16a35a", "#e8f7ef"],
             ["147/147", "quotes found word for word", "#3b40d6", "#ecebff"],
             ["3", "languages: English, Hinglish, हिंदी", "#c27800", "#fff4dc"],
-            ["80", "automated tests before every update", "#6d4ae0", "#f0ebff"],
+            ["83", "automated tests before every update", "#6d4ae0", "#f0ebff"],
           ].map(([n, l, c, bg]) => (
             <div key={l} className="lift rounded-2xl border border-ink/5 px-5 py-4" style={{ background: bg }}>
               <dt className="sr-only">{l}</dt>
@@ -283,20 +283,19 @@ export default function Home() {
                 ["bakery", "The client sees it", "“Yeh nahi chahiye tha.” Rework, unpaid extras and an awkward talk about money."],
               ] as [PhotoKey, string, string][]
             ).map(([k, t, d], n) => (
-              <li key={t}>
-                <div className="overflow-hidden rounded-2xl">
-                  <Photo k={k} w={700} className="aspect-[4/3] w-full opacity-90" />
+              <li key={t} className="group">
+                <div className="relative overflow-hidden rounded-2xl bg-[#2a2d52] ring-1 ring-white/10">
+                  <Photo k={k} w={700} className="aspect-[4/3] w-full opacity-90 transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f1124]/70 via-transparent to-transparent" />
+                  <span className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full font-display text-[1.1rem] font-extrabold text-ink shadow-lg" style={{ background: ["#ffb020", "#ff9a5c", "#ff7a6e"][n] }}>{n + 1}</span>
                 </div>
-                <p className="mt-5 font-display text-[1.15rem] font-bold">
-                  <span className="mr-2 text-[var(--mango)]">{n + 1}.</span>
-                  {t}
-                </p>
+                <p className="mt-5 font-display text-[1.2rem] font-bold">{t}</p>
                 <p className="mt-2 max-w-[38ch] text-white/75">{d}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-14 max-w-[60ch] text-white/80">
-            It is not just you. In PMI&apos;s study of 2,000+ practitioners, nearly half of unsuccessful projects missed their goals mainly because of inaccurate requirements.
+          <p className="mt-14 max-w-[62ch] rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-white/85">
+            <span className="mr-2 font-display font-bold text-[var(--mango)]">It is not just you.</span>In PMI&apos;s study of 2,000+ practitioners, nearly half of unsuccessful projects missed their goals mainly because of inaccurate requirements.
           </p>
         </div>
       </section>
@@ -321,32 +320,39 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/screens/review.webp`} width={1600} height={937} alt="The BriefReady review screen showing a highlighted client message and labelled items" loading="lazy" decoding="async" className="h-auto w-full rounded-2xl ring-1 ring-ink/10 shadow-[0_30px_70px_-40px_rgba(43,47,143,.7)]" />
-            <figcaption className="mt-3 text-sm text-ink/75">The actual review screen, not a mock-up.</figcaption>
+          <figure className="relative">
+            <div aria-hidden className="pointer-events-none absolute -inset-6 -z-0 rounded-[36px] bg-gradient-to-br from-[#6d4ae0]/20 via-[#3b40d6]/10 to-[#ffb020]/20 blur-2xl" />
+            <div className="relative overflow-hidden rounded-2xl bg-white shadow-[0_40px_80px_-40px_rgba(43,47,143,.75)] ring-1 ring-ink/10">
+              <div className="flex items-center gap-3 border-b border-ink/10 bg-[#f4f5fb] px-4 py-2.5" aria-hidden>
+                <span className="flex gap-1.5"><i className="h-3 w-3 rounded-full bg-[#ff5f57]" /><i className="h-3 w-3 rounded-full bg-[#febc2e]" /><i className="h-3 w-3 rounded-full bg-[#28c840]" /></span>
+                <span className="mx-auto w-full max-w-sm truncate rounded-full bg-white px-3 py-1 text-center text-[12px] text-ink/60 ring-1 ring-ink/10">🔒 briefready / app</span>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${BASE}/screens/review.webp`} width={1600} height={937} alt="The BriefReady review screen showing a highlighted client message and labelled items" loading="lazy" decoding="async" className="block h-auto w-full" />
+            </div>
+            <figcaption className="relative mt-4 text-sm text-ink/75">The actual review screen, not a mock-up.</figcaption>
           </figure>
         </div>
       </section>
 
       {/* THE PROMISE */}
       <section className="border-y border-ink/10 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="font-display text-[2.2rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2.8rem]">No quote, no claim.</h2>
             <p className="mt-5 max-w-[48ch] text-[1.1rem] leading-relaxed text-ink/80">
               Every point BriefReady confirms comes with the client&apos;s own words, and our code checks those words are really in the message. If the client never wrote “5 pages”, the brief never says it. That field stays <b>To be confirmed</b> until they answer.
             </p>
           </div>
-          <dl className="grid content-start gap-7 sm:grid-cols-2">
+          <dl className="grid content-start gap-4 sm:grid-cols-2">
             {[
               ["Quote-Lock", "Checks every quote against the message. Words that are not there are rejected, even if you type them yourself.", "🔒", "#ecebff"],
               ["Desi Vague-Radar", "Knows “jaldi”, “sasta”, “PW jaisa” and “लगभग 20 हज़ार” are not answers.", "📡", "#fff4dc"],
               ["Scope Guard", "“Aur ek blog bhi daal dena” is flagged as new work, with a polite reply about time and cost.", "🛡️", "#f0ebff"],
-              ["Checked, not claimed", "0 invented facts across 26 test messages. 80 automated tests run before every update.", "✅", "#e8f7ef"],
+              ["Checked, not claimed", "0 invented facts across 26 test messages. 83 automated tests run before every update.", "✅", "#e8f7ef"],
             ].map(([t, d, ic, bg]) => (
-              <div key={t}>
-                <span aria-hidden className="mb-3 grid h-11 w-11 place-items-center rounded-2xl text-[1.3rem]" style={{ background: bg }}>{ic}</span>
+              <div key={t} className="lift rounded-2xl border border-ink/10 bg-white p-5" style={{ backgroundImage: `linear-gradient(160deg, ${bg}, #fff 70%)` }}>
+                <span aria-hidden className="mb-3 grid h-11 w-11 place-items-center rounded-2xl bg-white text-[1.3rem] shadow-sm">{ic}</span>
                 <dt className="font-display text-[1.1rem] font-bold">{t}</dt>
                 <dd className="mt-1.5 text-ink/75">{d}</dd>
               </div>
@@ -358,7 +364,8 @@ export default function Home() {
       {/* LANGUAGES */}
       <section id="languages" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
         <h2 className="max-w-[24ch] font-display text-[2.2rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2.8rem]">Clients don&apos;t write in one language. Neither does BriefReady.</h2>
-        <div className="mt-10">
+        <div className="relative mt-10 overflow-hidden rounded-[28px] border border-ink/10 bg-white p-6 shadow-[0_30px_60px_-44px_rgba(23,25,43,.7)] sm:p-9">
+          <div aria-hidden className="status-stripe absolute inset-x-0 top-0" />
           <Languages />
         </div>
       </section>
@@ -375,9 +382,10 @@ export default function Home() {
                 ["owner", "Small business clients", "A clear list of what they still need to decide, in their own language."],
               ] as [PhotoKey, string, string][]
             ).map(([k, t, d], n) => (
-              <figure key={t}>
-                <div className="overflow-hidden rounded-2xl">
-                  <Photo k={k} w={n === 0 ? 900 : 600} className={`w-full ${n === 0 ? "aspect-[4/3]" : "aspect-[3/4] md:aspect-[4/5]"}`} />
+              <figure key={t} className="group">
+                <div className="relative overflow-hidden rounded-2xl bg-[#d9dcf0]">
+                  <Photo k={k} w={n === 0 ? 900 : 600} className={`w-full transition-transform duration-500 group-hover:scale-[1.04] ${n === 0 ? "aspect-[4/3]" : "aspect-[3/4] md:aspect-[4/5]"}`} />
+                  <span className="absolute left-3 top-3 rounded-full px-3 py-1 text-[12.5px] font-semibold shadow" style={{ background: ["#e8f7ef", "#fff4dc", "#f0ebff"][n], color: ["#0f6b3a", "#8a5300", "#4b2fb0"][n] }}>{["Most common", "Fests and NGOs", "The other side"][n]}</span>
                 </div>
                 <figcaption className="mt-4">
                   <span className="font-display text-[1.15rem] font-bold">{t}</span>
@@ -414,14 +422,25 @@ export default function Home() {
 
       </main>
 
-      <footer className="mx-auto max-w-6xl px-5 py-10 text-sm text-ink/75 sm:px-8">
-        <p>
-          <b className="text-ink">BriefReady</b> by Team Neural Sparks. A draft for you to check, not a contract. Messages stay in your browser.{" "}
-          <a className="underline hover:text-ink" href="https://github.com/sanjaykumarpathak640-png/briefready">Source code</a>
-        </p>
-        <p className="mt-2">
-          Photos from Unsplash by {Array.from(new Set(Object.values(PHOTO).map((p) => p.by))).join(", ")}. Statistic: PMI, Pulse of the Profession: Requirements Management (2014).
-        </p>
+      <footer className="bg-[#0f1124] text-white/75">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1.4fr_1fr]">
+          <div>
+            <p className="flex items-center gap-2 font-display text-[1.2rem] font-bold text-white">
+              <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden><rect x="3" y="3" width="26" height="26" rx="7" fill="#5b60ff" /><path d="M10 11h12M10 16h8M10 21h5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" /><circle cx="23" cy="21" r="3.2" fill="var(--mango)" /></svg>
+              BriefReady
+            </p>
+            <p className="mt-3 max-w-[46ch] leading-relaxed">By Team Neural Sparks. A draft for you to check, not a contract. Messages stay in your browser.</p>
+          </div>
+          <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-6 gap-y-2 md:justify-end">
+            <Link href="/app/" className="text-white hover:text-[var(--mango)]">Open BriefReady</Link>
+            <a href="#how" className="hover:text-white">How it works</a>
+            <a href="#languages" className="hover:text-white">Languages</a>
+            <a href="https://github.com/sanjaykumarpathak640-png/briefready" className="hover:text-white">Source code</a>
+          </nav>
+          <p className="border-t border-white/10 pt-6 text-[13px] text-white/70 md:col-span-2">
+            Photos from Unsplash by {Array.from(new Set(Object.values(PHOTO).map((p) => p.by))).join(", ")}. Statistic: PMI, Pulse of the Profession: Requirements Management (2014). Fonts: Bricolage Grotesque, Hind, Kalam (SIL OFL).
+          </p>
+        </div>
       </footer>
     </div>
   );
