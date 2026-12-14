@@ -5,7 +5,7 @@ what the client actually said (**Confirmed**), what is vague (**Unclear**), what
 a brief and checklist built **only from confirmed details**, and prioritised questions you can copy to WhatsApp or email.
 When the client replies, the brief updates, and anything extra they ask for is flagged as **New scope**.
 
-> Round 2 build for the *BriefReady – Project Brief Review* problem statement.
+> Final (Round 3) build for the *BriefReady – Project Brief Review* problem statement, by Team Neural Sparks.
 
 **🔗 Live demo:** https://sanjaykumarpathak640-png.github.io/briefready/ (rule-engine mode, no sign-up)
 
@@ -16,7 +16,7 @@ When the client replies, the brief updates, and anything extra they ask for is f
 ## Try it in 30 seconds
 
 1. Open the live link.
-2. Click **🧁 Bakery website** (or Gym app / Wedding reel). No typing needed.
+2. Click **Try it on a real-looking message** (or open the tool and pick Bakery website, Gym app, Wedding reel or the Hindi sweet shop). No typing needed.
 3. Hover or click any highlight in the original message to see the item and its verified quote.
 4. Open **Brief & checklist**. Everything not stated by the client says *To be confirmed*.
 5. Open **Client questions**, switch **English / Hinglish**, then **Copy for WhatsApp**.
@@ -31,13 +31,15 @@ When the client replies, the brief updates, and anything extra they ask for is f
 | Completeness | **Share link** (message stored in the link itself; option to hide phone numbers and emails) |
 | Completeness | **Print brief** prints only the brief and checklist; question edits now survive a client reply |
 | Usability | “How to read this” guide; clear message when pasted text has no project details; mobile layout fix |
-| Reliability | 14 new blind test requests; confirmed-field recall 95% → 100%; tests 37 → 80 (see `docs/round3-reliability.md`) |
+| Reliability | 14 new blind test requests; confirmed-field recall 95% → 100%; tests 37 → 83 (see `docs/round3-reliability.md`) |
 | Accessibility | Automated axe-core audit (WCAG 2 A/AA + best practice): **0 issues** on every screen |
-| Design | New home page (hero with a hand-marked client message, real photos, how it works, languages, who it's for); the tool now lives at `/app` with one-click sample links |
+| Design | New home page (dark hero where the client message gets hand-marked and the review card slides in, real photos, how it works, languages, who it's for); colour-coded tool with one colour per label; the tool lives at `/app` with one-click sample links |
+| Speed | Self-hosted fonts with matched fallbacks (no layout shift), WebP screenshot; Lighthouse accessibility and SEO 100 |
+| Fixes from the final check | A point repeated in the message is listed once; long words wrap; favicon, share preview image and 404 page |
 
 Full list: `CHANGELOG.md`.
 
-## What is built (Round 1 plan → Round 2 status)
+## What is built (Round 1 plan → final status)
 
 | Planned in Round 1 | Status |
 |---|---|
@@ -51,9 +53,9 @@ Full list: `CHANGELOG.md`.
 | Brief Readiness Score | ✅ |
 | **③ Client Reply Loop + Scope Guard** with before/after changes | ✅ |
 | Instant demo samples | ✅ |
-| Developer API `POST /api/review` | ✅ (planned for Round 3, done early) |
-| Invention Test benchmark | ✅ script + first dataset; real requests to be added |
-| Accessibility pass | 🟡 text + icon labels, keyboard focus, aria labels; full audit in Round 3 |
+| Developer API `POST /api/review` | ✅ runs with `npm run dev` or on a server; the GitHub Pages demo is static, so it uses the same engine in the browser |
+| Invention Test benchmark | ✅ 26 hand-labelled requests, 0 invented facts (`npm run invention-test`) |
+| Accessibility pass | ✅ axe-core audit: 0 issues on every screen; reduced motion respected |
 
 ## Architecture
 
