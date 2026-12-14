@@ -336,8 +336,8 @@ export function QuestionsTab({
                   aria-label={`Question ${idx + 1}`}
                   value={q.text[lang]}
                   onChange={(e) => setEdit(q.id, { [lang]: e.target.value })}
-                  rows={2}
-                  className="w-full resize-y rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-[15px] leading-6 text-ink outline-none hover:border-ink/10 focus:border-indigo/40 focus:ring-4 focus:ring-indigo/10"
+                  rows={Math.max(2, Math.ceil(q.text[lang].length / 48))}
+                  className="w-full resize-y [field-sizing:content] rounded-lg border border-transparent bg-transparent px-1 py-0.5 text-[15px] leading-6 text-ink outline-none hover:border-ink/10 focus:border-indigo/40 focus:ring-4 focus:ring-indigo/10"
                 />
               </div>
             </li>
@@ -361,7 +361,7 @@ export function QuestionsTab({
             </div>
           </div>
           <div className="flex flex-wrap gap-2 border-t border-ink/10 p-4">
-            <a className="btn-primary !rounded-full !bg-[#0b6b5f]" href={`https://wa.me/?text=${encodeURIComponent(msg())}`} target="_blank" rel="noreferrer">Open in WhatsApp ↗</a>
+            <a className="btn-primary !rounded-full !bg-none !bg-[#0b6b5f] !shadow-[0_10px_22px_-12px_#0b6b5f] hover:!bg-[#095a50]" href={`https://wa.me/?text=${encodeURIComponent(msg())}`} target="_blank" rel="noreferrer">Open in WhatsApp ↗</a>
             <CopyButton text={msg} label="Copy for WhatsApp" className="!rounded-full" />
             <CopyButton text={() => `Subject: ${subject}\n\n${msg()}`} label="Copy as email" icon="✉" className="!rounded-full" />
             <a className="btn-secondary !rounded-full" href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg())}`}>Open email ↗</a>

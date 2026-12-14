@@ -19,7 +19,7 @@ How we tested BriefReady in Round 3, what failed, and what we changed.
 | Vague-term recall | 100% (37/37) | **100% (37/37)** |
 | Missing-decision recall | 100% (109/109) | **100% (109/109)** |
 | Confirmed-field recall | 95% (56/59) | **100% (59/59)** |
-| Automated tests | 37 | **80** |
+| Automated tests | 37 | **83** |
 
 ## Problems found and fixed
 
@@ -33,6 +33,17 @@ How we tested BriefReady in Round 3, what failed, and what we changed.
 | “No budget, do it **free if possible**” not flagged | Added to the budget vague words |
 | “**एंड्रॉइड** पर चाहिए” (Hindi) platform missed | Added Devanagari platform words |
 | After the footage fix, “edit a YouTube video from our raw footage” lost its deliverable | A clause only counts as “client supplies material” if it has no make/need verb; regression test added |
+
+## Final check (14 Dec)
+
+| Problem found | Fix |
+|---|---|
+| A vague word repeated in the message (“jaldi … jaldi please”) was listed twice; a long repeated message gave 80 items | The same point is now listed once (request and reply); 3 regression tests |
+| A very long word or link spilled out of quote cards | Long words wrap inside cards and chat bubbles |
+| Long client questions were cut off in a 2-line box | Question boxes grow with the text |
+| Header said “1 of 9 key decisions confirmed” next to “3 Confirmed” points | Reworded to “key decisions settled”, with an explanation on hover |
+
+Also checked: 23 user actions end to end (labels, remove, add with Quote-Lock, share link, brief edit and undo, checklist, download, copy, Hinglish questions, WhatsApp link, client reply, accept new scope, custom message, Hindi sample, resume) and 10 unusual inputs (empty, “hello”, numbers only, HTML/script tags, a 400-letter word, emoji, an instruction to the tool, a 5,000-character message, Hindi, a URL): no crash, no browser error, no script run. axe-core: 0 issues on every screen. Lighthouse (simulated mobile): accessibility 100, SEO 100, layout shift 0.
 
 ## Still known
 
